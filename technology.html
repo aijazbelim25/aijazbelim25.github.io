@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technology &amp; Proposed Cloud Architecture — SimGate</title>
+  <meta name="description" content="Inspect SimGate's deterministic G1–G5 validation methodology and the proposed AWS cloud architecture planned for future automated fleet-scale robotics validation." />
+  <meta name="theme-color" content="#050506" />
+  <link rel="canonical" href="https://aijaz.me/technology.html" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aijaz.me/technology.html" />
+  <meta property="og:title" content="Technology &amp; Proposed Cloud Architecture — SimGate" />
+  <meta property="og:description" content="Deterministic G1–G5 safety gate methodology and planned future AWS cloud architecture for headless robotics validation." />
+  <meta property="og:site_name" content="SimGate" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Technology &amp; Proposed Cloud Architecture — SimGate" />
+  <meta name="twitter:description" content="G1–G5 telemetry validation methodology and proposed future AWS infrastructure blueprint." />
+
+  <!-- SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050506'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5.5' fill='none' stroke='%23F4F3EE' stroke-opacity='0.24' stroke-width='1.5'/%3E%3Cpath d='M8.5 21L13.2 12L17.4 17.4L22.5 10.5' fill='none' stroke='%23FF5A1F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22.5' cy='10.5' r='2' fill='%23FF5A1F'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .arch-diagram-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .arch-diagram-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .arch-diagram-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="SimGate Home">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="4.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5" />
+          <path d="M6.5 15.8L10.2 9.2L13.5 13.4L17.5 8.2" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="17.5" cy="8.2" r="1.6" fill="#FF5A1F" />
+        </svg>
+        <span class="brand-name" translate="no">SimGate</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <a href="workbench.html">Workbench</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="technology.html">Technology</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html" class="nav-mobile-only">About</a>
+        <a href="contact.html" class="nav-mobile-only">Contact</a>
+        <a href="legal.html" class="nav-mobile-only">Legal</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="contact.html" class="nav-cta">Request Access</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <h1>Deterministic gate methodology &amp; proposed cloud architecture</h1>
+        <p class="hero-sub">
+          Five explicit engineering bounds evaluated on rollout telemetry inside browser memory today, paired with our planned cloud infrastructure blueprint for automated CI pipelines.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Deterministic Validation Methodology (G1–G5)</h2>
+            <p class="section-sub">
+              Every candidate policy rollout is checked against five hard numeric gates. A single gate breach flags the rollout before hardware commissioning.
+            </p>
+          </div>
+          <a href="workbench.html" class="text-link">Run live G1–G5 audit</a>
+        </div>
+
+        <div class="table-responsive reveal" style="margin-bottom: 2.25rem;">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Gate</th>
+                <th scope="col">Validation Domain</th>
+                <th scope="col">Metric Evaluated</th>
+                <th scope="col">Default Threshold</th>
+                <th scope="col">Failure Mode Prevented</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono text-ember">G1</td>
+                <td><strong>Kinematics &amp; Joint Envelope</strong></td>
+                <td>Peak joint velocity &amp; position envelope</td>
+                <td class="mono">&lt;= 90% vel limit</td>
+                <td>Soft-stop impacts, self-collision, and uncommanded joint overspeed</td>
+              </tr>
+              <tr>
+                <td class="mono text-ember">G2</td>
+                <td><strong>Actuator Torque &amp; Thermal Margin</strong></td>
+                <td>Peak &amp; RMS torque vs. gear/driver rating</td>
+                <td class="mono">&lt;= 85% rated torque</td>
+                <td>Gearbox stripping, motor driver over-current faults, and thermal throttling</td>
+              </tr>
+              <tr>
+                <td class="mono text-ember">G3</td>
+                <td><strong>Control Loop Latency (P99)</strong></td>
+                <td>99th-percentile step latency &amp; jitter</td>
+                <td class="mono">&lt;= 8.0 ms</td>
+                <td>Phase-lag oscillations and missed control ticks on embedded compute</td>
+              </tr>
+              <tr>
+                <td class="mono text-ember">G4</td>
+                <td><strong>Domain Randomization Coverage</strong></td>
+                <td>Mass, friction, and delay perturbation coverage</td>
+                <td class="mono">&gt;= 75%</td>
+                <td>Policies overfit to nominal simulator physics that fail on real floors or loads</td>
+              </tr>
+              <tr>
+                <td class="mono text-ember">G5</td>
+                <td><strong>Bounded Tracking &amp; E-Stop Recovery</strong></td>
+                <td>Tracking error recovery &amp; safe zero-torque fallback</td>
+                <td class="mono">&lt;= 0.050 rad</td>
+                <td>Unbounded divergence after external push disturbances or sensor dropout</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="split-aside reveal">
+          <div>
+            <h3>Why deterministic tail-bound gating</h3>
+          </div>
+          <div class="prose-block">
+            <p>
+              Average rollout rewards and mean latency conceal short-lived faults—such as a 14 ms inference stall on embedded compute or a single contact-impulse torque spike—that trip motor drivers or trigger oscillations on physical actuators.
+            </p>
+            <p>
+              SimGate evaluates peak envelopes, 99th-percentile loop latency, and minimum domain-randomization sweep coverage deterministically so identical telemetry and <code class="mono">simgate.yaml</code> bounds always produce the exact same pass or fail verdict.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Proposed SimGate Cloud Architecture</h2>
+            <p class="section-sub">
+              Proposed future infrastructure — planned architecture, not currently deployed.
+            </p>
+          </div>
+          <span class="badge badge-muted">PLANNED · NOT DEPLOYED</span>
+        </div>
+
+        <div class="notice-box reveal" style="margin-bottom: 2rem;">
+          <p style="margin: 0; max-width: 58ch;">
+            <strong>Architectural Disclosure:</strong> Proposed future infrastructure — planned architecture, not currently deployed. Current SimGate functionality runs 100% client-side in browser memory and via local manifest workflows. None of the AWS services illustrated below are live today.
+          </p>
+        </div>
+
+        <div class="arch-diagram-frame reveal">
+          <div class="arch-diagram-bar">
+            <span class="mono" style="font-size: 0.84rem; color: var(--fg-soft);">Proposed AWS Pipeline Topology · Simulation to Gate Reporting</span>
+            <span class="badge badge-muted">Target Blueprint</span>
+          </div>
+
+          <svg class="arch-diagram-svg" viewBox="0 0 1160 500" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="archDiagramTitle archDiagramDesc">
+            <title id="archDiagramTitle">Proposed SimGate Cloud Architecture Diagram</title>
+            <desc id="archDiagramDesc">Flow diagram of planned AWS infrastructure: EC2 GPU simulation workloads send telemetry to an ECS and Lambda ingestion API, storing artifacts in Amazon S3 and metadata in RDS and DynamoDB, triggering AWS Batch validation jobs built from Amazon ECR images, monitored by CloudWatch and surfaced in the Reporting UI.</desc>
+
+            <defs>
+              <marker id="arrowEmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#FF5A1F" />
+              </marker>
+              <marker id="arrowSoft" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#9E9EA9" />
+              </marker>
+            </defs>
+
+            <!-- Outer Planned Zone Container -->
+            <rect x="8" y="8" width="1144" height="484" rx="12" fill="#08080A" stroke="rgba(255,255,255,0.14)" stroke-dasharray="6 5" />
+            <text x="28" y="36" fill="#9E9EA9" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" letter-spacing="0.03em">PROPOSED FUTURE INFRASTRUCTURE · PLANNED AWS ARCHITECTURE (NOT CURRENTLY DEPLOYED)</text>
+
+            <!-- Connectors (drawn behind nodes) -->
+            <!-- 1. EC2 GPU -> Ingestion API -->
+            <path d="M 244 132 L 322 132" stroke="#FF5A1F" stroke-width="2" marker-end="url(#arrowEmber)" />
+            <text x="283" y="118" text-anchor="middle" fill="#C7C6C0" font-family="JetBrains Mono, monospace" font-size="12.5">traces</text>
+
+            <!-- 2. Ingestion API -> S3 (up-right) -->
+            <path d="M 544 110 L 580 110 L 580 96 L 614 96" stroke="#9E9EA9" stroke-width="1.8" marker-end="url(#arrowSoft)" />
+            <!-- 3. Ingestion API -> RDS/DynamoDB (down-right) -->
+            <path d="M 544 154 L 580 154 L 580 194 L 614 194" stroke="#9E9EA9" stroke-width="1.8" marker-end="url(#arrowSoft)" />
+
+            <!-- 4. S3 -> AWS Batch -->
+            <path d="M 838 96 L 870 96 L 870 132 L 900 132" stroke="#FF5A1F" stroke-width="2" marker-end="url(#arrowEmber)" />
+            <!-- 5. RDS/DynamoDB -> AWS Batch -->
+            <path d="M 838 194 L 870 194 L 870 156 L 900 156" stroke="#9E9EA9" stroke-width="1.8" marker-end="url(#arrowSoft)" />
+
+            <!-- 6. ECR -> AWS Batch (vertical up) -->
+            <path d="M 1020 326 L 1020 218" stroke="#9E9EA9" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrowSoft)" />
+            <text x="1032" y="276" fill="#9E9EA9" font-family="JetBrains Mono, monospace" font-size="12.5">pull image</text>
+
+            <!-- 7. AWS Batch -> CloudWatch (down-left in clean corridor) -->
+            <path d="M 960 212 L 960 278 L 462 278 L 462 326" stroke="#9E9EA9" stroke-width="1.8" marker-end="url(#arrowSoft)" />
+            <text x="712" y="268" text-anchor="end" fill="#C7C6C0" font-family="JetBrains Mono, monospace" font-size="12.5">execution metrics &amp; G1–G5 job logs</text>
+
+            <!-- 8. Ingestion API -> CloudWatch (vertical down) -->
+            <path d="M 412 198 L 412 326" stroke="#9E9EA9" stroke-width="1.8" marker-end="url(#arrowSoft)" />
+
+            <!-- 9. CloudWatch -> Reporting UI (left) -->
+            <path d="M 326 382 L 250 382" stroke="#FF5A1F" stroke-width="2" marker-end="url(#arrowEmber)" />
+
+            <!-- 10. RDS/DynamoDB -> Reporting UI (down-left) -->
+            <path d="M 726 242 L 726 462 L 136 462 L 136 436" stroke="#9E9EA9" stroke-width="1.8" marker-end="url(#arrowSoft)" />
+            <text x="430" y="452" text-anchor="middle" fill="#C7C6C0" font-family="JetBrains Mono, monospace" font-size="12.5">signed G1–G5 gate verdicts &amp; checkpoint history</text>
+
+            <!-- NODE 1: Simulation Workloads (EC2 GPU) -->
+            <g>
+              <rect x="28" y="66" width="216" height="132" rx="10" fill="#111216" stroke="rgba(255,255,255,0.22)" />
+              <rect x="28" y="66" width="216" height="28" rx="10" fill="#171920" />
+              <rect x="28" y="84" width="216" height="10" fill="#171920" />
+              <text x="42" y="85" fill="#FFA07A" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">AMAZON EC2 GPU</text>
+              <text x="42" y="118" fill="#F4F3EE" font-family="IBM Plex Sans, sans-serif" font-size="15.5" font-weight="600">Simulation Workloads</text>
+              <text x="42" y="140" fill="#9E9EA9" font-family="IBM Plex Sans, sans-serif" font-size="13">Headless MuJoCo &amp; Isaac Lab</text>
+              <text x="42" y="158" fill="#9E9EA9" font-family="IBM Plex Sans, sans-serif" font-size="13">domain-randomization sweeps</text>
+              <text x="42" y="184" fill="#C7C6C0" font-family="JetBrains Mono, monospace" font-size="12.5">Step 1 · Compute</text>
+            </g>
+
+            <!-- NODE 2: Telemetry Ingestion API (ECS / Lambda) -->
+            <g>
+              <rect x="326" y="66" width="218" height="132" rx="10" fill="#111216" stroke="rgba(255,90,31,0.45)" />
+              <rect x="326" y="66" width="218" height="28" rx="10" fill="#171920" />
+              <rect x="326" y="84" width="218" height="10" fill="#171920" />
+              <text x="340" y="85" fill="#FFA07A" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">AWS ECS / LAMBDA</text>
+              <text x="340" y="118" fill="#F4F3EE" font-family="IBM Plex Sans, sans-serif" font-size="15.5" font-weight="600">Telemetry Ingestion API</text>
+              <text x="340" y="140" fill="#9E9EA9" font-family="IBM Plex Sans, sans-serif" font-size="13">Manifest validation &amp;</text>
+              <text x="340" y="158" fill="#9E9EA9" font-family="IBM Plex Sans, sans-serif" font-size="13">PR webhook orchestration</text>
+              <text x="340" y="184" fill="#C7C6C0" font-family="JetBrains Mono, monospace" font-size="12.5">Step 2 · Ingress</text>
+            </g>
+
+            <!-- NODE 3A: Object Storage (S3) -->
+            <g>
+              <rect x="618" y="54" width="220" height="84" rx="10" fill="#111216" stroke="rgba(255,255,255,0.22)" />
+              <text x="632" y="77" fill="#FFA07A" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">AMAZON S3</text>
+              <text x="632" y="99" fill="#F4F3EE" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Object Storage</text>
+              <text x="632" y="121" fill="#9E9EA9" font-family="IBM Plex Sans, sans-serif" font-size="12.5">Rollout traces &amp; ROS 2 bags</text>
+            </g>
+
+            <!-- NODE 3B: Metadata DB (RDS / DynamoDB) -->
+            <g>
+              <rect x="618" y="152" width="220" height="88" rx="10" fill="#111216" stroke="rgba(255,255,255,0.22)" />
+              <text x="632" y="175" fill="#FFA07A" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">AMAZON RDS / DYNAMODB</text>
+              <text x="632" y="198" fill="#F4F3EE" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Metadata DB</text>
+              <text x="632" y="220" fill="#9E9EA9" font-family="IBM Plex Sans, sans-serif" font-size="12.5">Profiles, thresholds &amp; runs</text>
+            </g>
+
+            <!-- NODE 4: Automated Batch Validation Jobs (AWS Batch) -->
+            <g>
+              <rect x="904" y="78" width="228" height="134" rx="10" fill="#111216" stroke="rgba(255,90,31,0.55)" />
+              <rect x="904" y="78" width="228" height="28" rx="10" fill="#171920" />
+              <rect x="904" y="96" width="228" height="10" fill="#171920" />
+              <text x="918" y="97" fill="#FFA07A" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">AWS BATCH</text>
+              <text x="918" y="130" fill="#F4F3EE" font-family="IBM Plex Sans, sans-serif" font-size="15.5" font-weight="600">Batch Validation Jobs</text>
+              <text x="918" y="152" fill="#9E9EA9" font-family="IBM Plex Sans, sans-serif" font-size="13">PR-triggered deterministic</text>
+              <text x="918" y="170" fill="#9E9EA9" font-family="IBM Plex Sans, sans-serif" font-size="13">G1–G5 evaluation queues</text>
+              <text x="918" y="196" fill="#C7C6C0" font-family="JetBrains Mono, monospace" font-size="12.5">Step 4 · Gate Runner</text>
+            </g>
+
+            <!-- NODE 5: Container Registry (ECR) -->
+            <g>
+              <rect x="904" y="330" width="228" height="100" rx="10" fill="#111216" stroke="rgba(255,255,255,0.22)" />
+              <text x="918" y="355" fill="#FFA07A" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">AMAZON ECR</text>
+              <text x="918" y="378" fill="#F4F3EE" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Container Registry</text>
+              <text x="918" y="399" fill="#9E9EA9" font-family="IBM Plex Sans, sans-serif" font-size="12.5">Pinned validator &amp; simulator</text>
+              <text x="918" y="416" fill="#9E9EA9" font-family="IBM Plex Sans, sans-serif" font-size="12.5">container runtime images</text>
+            </g>
+
+            <!-- NODE 6: Monitoring (CloudWatch) -->
+            <g>
+              <rect x="326" y="330" width="218" height="100" rx="10" fill="#111216" stroke="rgba(255,255,255,0.22)" />
+              <text x="340" y="355" fill="#FFA07A" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">AMAZON CLOUDWATCH</text>
+              <text x="340" y="378" fill="#F4F3EE" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Monitoring &amp; Telemetry</text>
+              <text x="340" y="399" fill="#9E9EA9" font-family="IBM Plex Sans, sans-serif" font-size="12.5">Queue depth, execution logs</text>
+              <text x="340" y="416" fill="#9E9EA9" font-family="IBM Plex Sans, sans-serif" font-size="12.5">&amp; regression alerting</text>
+            </g>
+
+            <!-- NODE 7: Reporting UI -->
+            <g>
+              <rect x="28" y="330" width="216" height="102" rx="10" fill="#111216" stroke="rgba(255,90,31,0.45)" />
+              <text x="42" y="355" fill="#FFA07A" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="600">SIMGATE CONSOLE</text>
+              <text x="42" y="378" fill="#F4F3EE" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">Reporting UI</text>
+              <text x="42" y="399" fill="#9E9EA9" font-family="IBM Plex Sans, sans-serif" font-size="12.5">Signed G1–G5 verdicts &amp;</text>
+              <text x="42" y="416" fill="#9E9EA9" font-family="IBM Plex Sans, sans-serif" font-size="12.5">checkpoint envelope diffs</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="table-responsive reveal">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Workload / Layer</th>
+                <th scope="col">Planned AWS Service</th>
+                <th scope="col">Engineering Justification</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Robotics simulation</strong></td>
+                <td class="mono">EC2 GPU instances</td>
+                <td>Dedicated GPU compute nodes for parallelized headless Isaac Lab and MuJoCo physics rollouts and domain-randomization sweeps.</td>
+                <td><span class="badge badge-muted">Planned (Not Deployed)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Telemetry storage</strong></td>
+                <td class="mono">Amazon S3</td>
+                <td>Durable, versioned object storage for large rollout JSON/CSV traces, ROS 2 MCAP bags, and immutable signed gate audit reports.</td>
+                <td><span class="badge badge-muted">Planned (Not Deployed)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Application backend</strong></td>
+                <td class="mono">ECS / Lambda</td>
+                <td>Containerized ECS APIs for persistent manifest validation combined with event-driven Lambda workers for bursty pull-request webhooks.</td>
+                <td><span class="badge badge-muted">Planned (Not Deployed)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Database</strong></td>
+                <td class="mono">RDS / DynamoDB</td>
+                <td>Relational RDS schemas for hardware profiles and versioned gate thresholds alongside low-latency DynamoDB indexing for validation run status.</td>
+                <td><span class="badge badge-muted">Planned (Not Deployed)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Automated validation jobs</strong></td>
+                <td class="mono">AWS Batch</td>
+                <td>Managed batch compute queues executing deterministic G1–G5 evaluation jobs per commit without maintaining idle simulator clusters.</td>
+                <td><span class="badge badge-muted">Planned (Not Deployed)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Monitoring</strong></td>
+                <td class="mono">CloudWatch</td>
+                <td>Centralized runner queue metrics, container execution timing logs, and operational alerting for stalled validation jobs.</td>
+                <td><span class="badge badge-muted">Planned (Not Deployed)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Container deployment</strong></td>
+                <td class="mono">ECR</td>
+                <td>Private container registry pinning immutable validator and simulator runtime digests so CI gate checks remain bit-reproducible.</td>
+                <td><span class="badge badge-muted">Planned (Not Deployed)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="callout-band reveal">
+          <div class="callout-copy">
+            <h2>Validate locally today while cloud runners are on the roadmap</h2>
+            <p class="section-sub">
+              The interactive Workbench executes all G1–G5 checks in browser memory right now, and the Engineering Roadmap details active CLI and simulator integration milestones.
+            </p>
+          </div>
+          <div class="callout-actions">
+            <a href="workbench.html" class="btn btn-primary">Open Gate Workbench</a>
+            <a href="roadmap.html" class="btn btn-secondary">View Development Roadmap</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand" aria-label="SimGate Home">
+            <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="4.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5" />
+              <path d="M6.5 15.8L10.2 9.2L13.5 13.4L17.5 8.2" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="17.5" cy="8.2" r="1.6" fill="#FF5A1F" />
+            </svg>
+            <span class="brand-name" translate="no">SimGate</span>
+          </a>
+          <p>Deterministic pre-flight safety gates for sim-to-real robotics validation.</p>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Platform</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="workbench.html">Workbench</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Engineering</p>
+          <ul class="footer-links">
+            <li><a href="docs.html">Docs &amp; CLI Spec</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Company</p>
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="legal.html">Legal &amp; Safety</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>SimGate — Pre-Flight Sim-to-Real Validation for Robotics</p>
+        <p class="mono"><a href="mailto:aijaz@aijaz.me">aijaz@aijaz.me</a> · aijaz.me</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shared.js"></script>
+</body>
+</html>

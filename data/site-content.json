@@ -1,0 +1,242 @@
+{
+  "meta": {
+    "productName": "SimGate",
+    "tagline": "Pre-Flight Sim-to-Real Validation for Robotics",
+    "domain": "https://aijaz.me",
+    "contactEmail": "aijaz@aijaz.me",
+    "safetyDisclaimer": "SimGate evaluates deterministic engineering bounds on simulation and logged rollout telemetry. Passing SimGate validation gates does NOT guarantee physical robot safety. Hardware emergency-stop circuits, certified safety PLCs, mechanical end-stops, thermal protection, and qualified physical test supervision remain mandatory."
+  },
+  "gates": [
+    {
+      "id": "G1",
+      "name": "Kinematics & Joint Envelope",
+      "domain": "Kinematics & Envelope",
+      "metricEvaluated": "Peak joint velocity & position envelope",
+      "defaultThreshold": "<= 90% vel limit",
+      "failureModePrevented": "Soft-stop impacts, self-collision, and uncommanded joint overspeed"
+    },
+    {
+      "id": "G2",
+      "name": "Actuator Torque & Thermal Margin",
+      "domain": "Actuator Torque & Thermal",
+      "metricEvaluated": "Peak & RMS torque vs. gear/driver rating",
+      "defaultThreshold": "<= 85% rated torque",
+      "failureModePrevented": "Gearbox stripping, motor driver over-current faults, and thermal throttling"
+    },
+    {
+      "id": "G3",
+      "name": "Control Loop Latency (P99)",
+      "domain": "Timing & Control Latency",
+      "metricEvaluated": "99th-percentile step latency & jitter",
+      "defaultThreshold": "<= 8.0 ms",
+      "failureModePrevented": "Phase-lag oscillations and missed control ticks on embedded compute"
+    },
+    {
+      "id": "G4",
+      "name": "Domain Randomization Coverage",
+      "domain": "Domain Randomization",
+      "metricEvaluated": "Mass, friction, and delay perturbation coverage",
+      "defaultThreshold": ">= 75%",
+      "failureModePrevented": "Policies overfit to nominal simulator physics that fail on real floors or loads"
+    },
+    {
+      "id": "G5",
+      "name": "Bounded Tracking & E-Stop Recovery",
+      "domain": "Bounded Recovery & E-Stop",
+      "metricEvaluated": "Tracking error recovery & safe zero-torque fallback",
+      "defaultThreshold": "<= 0.050 rad",
+      "failureModePrevented": "Unbounded divergence after external push disturbances or sensor dropout"
+    }
+  ],
+  "proposedCloudArchitecture": {
+    "title": "Proposed Cloud Architecture — Planned Future Infrastructure, not currently deployed",
+    "status": "Planned",
+    "disclosure": "Current SimGate functionality runs 100% client-side in browser memory and via local manifest workflows. The cloud architecture below describes planned future infrastructure for hosted CI validation and fleet telemetry storage; none of these cloud services are currently deployed.",
+    "layers": [
+      {
+        "component": "Robotics Simulation",
+        "infrastructure": "GPU Compute Instances (e.g., EC2 G-series / cloud GPU nodes)",
+        "purpose": "Parallelized headless physics rollouts and domain-randomization sweeps",
+        "status": "Planned (Not Deployed)"
+      },
+      {
+        "component": "Telemetry Storage",
+        "infrastructure": "Object Storage (e.g., Amazon S3 / R2)",
+        "purpose": "Versioned storage for rollout JSON/CSV traces, ROS 2 bags, and signed gate reports",
+        "status": "Planned (Not Deployed)"
+      },
+      {
+        "component": "Application Backend",
+        "infrastructure": "Containerized APIs & Serverless Workers (ECS / Lambda / Workers)",
+        "purpose": "Manifest validation endpoints, PR webhook dispatch, and job orchestration",
+        "status": "Planned (Not Deployed)"
+      },
+      {
+        "component": "Database",
+        "infrastructure": "Managed Relational & Key-Value Stores (RDS / DynamoDB)",
+        "purpose": "Hardware profile definitions, gate threshold versions, and validation run indexing",
+        "status": "Planned (Not Deployed)"
+      },
+      {
+        "component": "Automated Validation Jobs",
+        "infrastructure": "Managed Batch Compute (AWS Batch)",
+        "purpose": "Pull-request triggered deterministic G1–G5 evaluation queues",
+        "status": "Planned (Not Deployed)"
+      },
+      {
+        "component": "Monitoring & Telemetry",
+        "infrastructure": "Log & Metric Aggregation (CloudWatch)",
+        "purpose": "Runner queue metrics, execution timing logs, and operational alerting",
+        "status": "Planned (Not Deployed)"
+      },
+      {
+        "component": "Container Deployment",
+        "infrastructure": "Private Container Registry (ECR)",
+        "purpose": "Reproducible validator and simulator runtime container images",
+        "status": "Planned (Not Deployed)"
+      }
+    ]
+  },
+  "roadmap": {
+    "title": "SimGate Development Roadmap",
+    "subtitle": "Transparent engineering status distinguishing shipped browser capabilities from active work and planned cloud infrastructure.",
+    "states": [
+      {
+        "state": "Implemented Now",
+        "badge": "Live",
+        "summary": "Available today in the browser without installation, account sign-up, or server transmission.",
+        "items": [
+          {
+            "name": "Interactive Policy Gate Workbench",
+            "detail": "Client-side JSON and CSV rollout ingestion, interactive G1–G5 threshold sliders, live Canvas telemetry plotting, and deterministic verdict reporting."
+          },
+          {
+            "name": "Deterministic G1–G5 Safety Gate Matrix",
+            "detail": "Formalized checks for velocity limits, actuator torque ceilings, P99 control-loop latency, domain randomization coverage, and bounded tracking error."
+          },
+          {
+            "name": "Multi-Platform Hardware Telemetry Profiles",
+            "detail": "Built-in baseline rollouts and actuator fault-injection scenarios for 6-DOF Manipulator, 12-DOF Quadruped Locomotion, and Differential-Drive AMR."
+          },
+          {
+            "name": "YAML, CLI & GitHub Actions Config Generator",
+            "detail": "Live-synced simgate.yaml policy manifests and workflow snippet export matching active Workbench bounds."
+          }
+        ]
+      },
+      {
+        "state": "In Development",
+        "badge": "Active",
+        "summary": "Currently under engineering development for local developer workflows and simulator integrations.",
+        "items": [
+          {
+            "name": "Standalone simgate-cli Python Package",
+            "detail": "Headless local evaluator returning exit code 0 on pass and exit code 2 on gate violation for automated CI enforcement."
+          },
+          {
+            "name": "ROS 2 MCAP & .db3 Bag Ingestion",
+            "detail": "Direct extraction of joint states, torque commands, and loop timing diagnostics from ROS 2 bag archives."
+          },
+          {
+            "name": "MuJoCo & Isaac Lab Telemetry Exporters",
+            "detail": "Lightweight simulator hooks to emit standardized rollout JSON and domain-randomization sweep coverage metadata."
+          },
+          {
+            "name": "Signed Validation Report Artifacts",
+            "detail": "Deterministic SHA-256 JSON manifests linking policy checkpoint digests to G1–G5 pass/fail evidence."
+          }
+        ]
+      },
+      {
+        "state": "Planned Release",
+        "badge": "Planned",
+        "summary": "Future cloud and enterprise capabilities — not yet implemented or deployed.",
+        "items": [
+          {
+            "name": "Hosted GPU Simulation & AWS Batch Runners",
+            "detail": "Automated cloud GPU policy sweeps and pull-request gate execution (EC2 G-series / AWS Batch)."
+          },
+          {
+            "name": "Object Storage Telemetry Archive & Regression Diffs",
+            "detail": "S3 / R2 retention of rollout artifacts with checkpoint-over-checkpoint envelope comparisons."
+          },
+          {
+            "name": "Team Workspaces & Managed Policy Registry",
+            "detail": "ECS / RDS / DynamoDB backed threshold governance and multi-robot fleet history."
+          },
+          {
+            "name": "Hardware-in-the-Loop (HIL) Drift Alerting",
+            "detail": "Automated comparison of physical testbed logs against simulated G1–G5 operating envelopes."
+          }
+        ]
+      }
+    ]
+  },
+  "industries": [
+    {
+      "id": "industrial-robotics",
+      "name": "Industrial Robotics",
+      "platforms": "6-DOF & 7-DOF Articulated Manipulators",
+      "challenge": "Payload step-loads, gravity-compensation lag, and soft-stop overshoot during pick-and-place or assembly commissioning.",
+      "howSimGateHelps": "Enforces G1 velocity and G2 actuator torque ceilings across contact impulses before a new motion policy runs on workcell hardware."
+    },
+    {
+      "id": "autonomous-vehicles",
+      "name": "Autonomous Vehicles",
+      "platforms": "On-Road & Off-Road Autonomy Stacks",
+      "challenge": "Tail latency spikes in perception/planning pipelines and unvalidated boundary recovery under degraded sensing.",
+      "howSimGateHelps": "Audits P99 control-loop latency (G3) and bounded tracking error recovery (G5) across simulated fault injection prior to closed-track tests."
+    },
+    {
+      "id": "university-research-labs",
+      "name": "University Research Labs",
+      "platforms": "Shared RL & Imitation-Learning Testbeds",
+      "challenge": "Policies overfit to nominal simulator physics that trigger over-current faults or hardware downtime on shared lab robots.",
+      "howSimGateHelps": "Provides a zero-cost browser workbench and standardized G4 domain-randomization floor so students verify rollouts before booking hardware time."
+    },
+    {
+      "id": "humanoid-robotics",
+      "name": "Humanoid Robotics",
+      "platforms": "High-DOF Bipedal & Whole-Body Controllers",
+      "challenge": "Heel-strike contact impulses, knee/ankle torque saturation, and rapid divergence under external push disturbances.",
+      "howSimGateHelps": "Quantifies contact torque transients and post-disturbance tracking recovery margins before untethering from overhead gantries."
+    },
+    {
+      "id": "warehouse-automation",
+      "name": "Warehouse Automation",
+      "platforms": "Differential-Drive AMRs & Pallet Movers",
+      "challenge": "Heavy-payload inertia over dock thresholds, caster drag faults, and localization loop jitter during dynamic obstacle avoidance.",
+      "howSimGateHelps": "Screens loaded traction torque steps, braking envelopes, and Nav2/controller timing jitter against fleet actuator ratings."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does passing SimGate's G1–G5 validation gates guarantee physical robot safety?",
+      "answer": "No. Passing SimGate validation does NOT guarantee physical robot safety. SimGate performs deterministic numerical checks against simulation or logged rollout telemetry. Real-world deployment still requires certified hardware emergency-stop circuits, safety-rated PLCs, mechanical end-stops, thermal protection, and supervised physical commissioning by qualified robotics engineers."
+    },
+    {
+      "question": "Where is my telemetry processed when I upload a JSON or CSV rollout to the Workbench?",
+      "answer": "All rollout files uploaded in the browser Workbench are parsed and evaluated 100% locally in your browser memory. Telemetry data is never uploaded, logged, or transmitted to any external server."
+    },
+    {
+      "question": "Is the cloud simulation and AWS Batch pipeline currently live?",
+      "answer": "No. The Proposed Cloud Architecture (GPU compute nodes, S3/R2 storage, ECS/Lambda APIs, RDS/DynamoDB, AWS Batch, CloudWatch, and ECR) represents planned future infrastructure and is not currently deployed. Today's live product is the client-side browser Workbench and local manifest specification."
+    },
+    {
+      "question": "Why does SimGate gate on P99 control-loop latency instead of average latency?",
+      "answer": "Mean loop latency hides tail spikes caused by garbage collection, OS preemption, or neural inference stalls. Even brief 10–15 ms spikes introduce phase lag that can destabilize high-gain torque controllers or cause missed safety deadlines on embedded compute."
+    },
+    {
+      "question": "What rollout formats and simulators are supported?",
+      "answer": "The browser Workbench currently accepts JSON arrays (or { samples: [...] }) and CSV files with torquePct, velPct, latencyMs, and optional trackingErr columns. Native ROS 2 MCAP/.db3 bag ingestion and MuJoCo/Isaac Lab exporters are actively in development for the upcoming simgate-cli."
+    },
+    {
+      "question": "How do I adapt the G1–G5 thresholds for my own robot hardware?",
+      "answer": "Adjust the Torque Safety Ceiling, Control Loop Latency Budget, and Minimum Domain Randomization Coverage sliders directly in the Workbench, or edit the corresponding fields in your exported simgate.yaml policy manifest to match your actuator datasheet and controller rate."
+    },
+    {
+      "question": "How are the Research, Pro, and Robotics Lab plans delivered right now?",
+      "answer": "The browser Workbench is free and immediately usable today. Pro CI runners and Robotics Lab self-hosted VPC / HIL integrations are upcoming commercial tiers available via early-access engineering inquiry."
+    }
+  ]
+}

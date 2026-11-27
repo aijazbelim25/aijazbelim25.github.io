@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact &amp; Early Access — SimGate</title>
+  <meta name="description" content="Register for SimGate Pro CI early access, robotics lab validation workflows, or direct engineering inquiries with Aijaz Belim (aijaz@aijaz.me)." />
+  <meta name="theme-color" content="#050506" />
+  <link rel="canonical" href="https://aijaz.me/contact.html" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aijaz.me/contact.html" />
+  <meta property="og:title" content="Contact & Early Access — SimGate" />
+  <meta property="og:description" content="Register for Pro CI runners, ROS 2 / Isaac Lab integrations, or reach SimGate directly at aijaz@aijaz.me." />
+  <meta property="og:site_name" content="SimGate" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Contact & Early Access — SimGate" />
+  <meta name="twitter:description" content="Early-access registration and direct engineering contact for SimGate." />
+
+  <!-- SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050506'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5.5' fill='none' stroke='%23F4F3EE' stroke-opacity='0.24' stroke-width='1.5'/%3E%3Cpath d='M8.5 21L13.2 12L17.4 17.4L22.5 10.5' fill='none' stroke='%23FF5A1F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22.5' cy='10.5' r='2' fill='%23FF5A1F'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-error {
+      font-size: 0.82rem;
+      color: #FCA5A5;
+      min-height: 1.1em;
+    }
+
+    .field-error:empty {
+      display: none;
+    }
+
+    .form-field input[aria-invalid="true"],
+    .form-field select[aria-invalid="true"],
+    .form-field textarea[aria-invalid="true"] {
+      border-color: rgba(239, 68, 68, 0.72);
+    }
+
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: #8E8E98;
+      opacity: 1;
+    }
+
+    .form-field select {
+      padding-right: 2rem;
+    }
+
+    .form-hint {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--fg-muted);
+    }
+
+    .receipt-panel {
+      background: var(--surface);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .receipt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .receipt-meta {
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem 1.25rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .receipt-disclosure {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--fg-soft);
+    }
+
+    @media (max-width: 560px) {
+      .receipt-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .receipt-actions .btn {
+        white-space: normal;
+        word-break: break-word;
+      }
+    }
+
+    .receipt-meta dt {
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+    }
+
+    .receipt-meta dd {
+      margin: 0.15rem 0 0;
+      font-size: 0.9rem;
+      color: var(--fg);
+      word-break: break-word;
+    }
+
+    .receipt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .contact-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .alias-list {
+      margin: 1rem 0 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .alias-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .alias-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .alias-label {
+      font-size: 0.86rem;
+      color: var(--fg-muted);
+    }
+
+    .alias-val {
+      font-size: 0.92rem;
+      color: var(--fg);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="SimGate Home">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="4.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5" />
+          <path d="M6.5 15.8L10.2 9.2L13.5 13.4L17.5 8.2" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="17.5" cy="8.2" r="1.6" fill="#FF5A1F" />
+        </svg>
+        <span class="brand-name" translate="no">SimGate</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <a href="workbench.html">Workbench</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="technology.html">Technology</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html" class="nav-mobile-only">About</a>
+        <a href="contact.html" class="nav-mobile-only">Contact</a>
+        <a href="legal.html" class="nav-mobile-only">Legal</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="contact.html" class="nav-cta">Request Access</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <h1>Request early access or start an engineering inquiry</h1>
+        <p class="hero-sub">
+          Register your robotics stack for upcoming Pro CI runners and custom lab validation workflows, or contact Aijaz Belim directly at <a href="mailto:aijaz@aijaz.me" class="inline-link mono">aijaz@aijaz.me</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-grid">
+        <div>
+          <form class="contact-form" id="earlyAccessForm" novalidate>
+            <div>
+              <h2>Early-Access &amp; Inquiry Form</h2>
+              <p class="form-hint">Static GitHub Pages hosting: submissions record locally in your browser and prepare a direct email dispatch.</p>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="fullName">Full Name</label>
+                <input
+                  id="fullName"
+                  name="fullName"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Ada Lovelace…"
+                  aria-describedby="errFullName"
+                  required
+                />
+                <span class="field-error" id="errFullName" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="workEmail">Work or Founder Email</label>
+                <input
+                  id="workEmail"
+                  name="email"
+                  type="email"
+                  inputmode="email"
+                  autocomplete="email"
+                  spellcheck="false"
+                  placeholder="engineer@robotics-lab.org…"
+                  aria-describedby="errWorkEmail"
+                  required
+                />
+                <span class="field-error" id="errWorkEmail" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="organization">Organization or Lab (optional)</label>
+              <input
+                id="organization"
+                name="organization"
+                type="text"
+                autocomplete="organization"
+                placeholder="Autonomous Systems Group…"
+              />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="robotPlatform">Robot Platform</label>
+                <select
+                  id="robotPlatform"
+                  name="robotPlatform"
+                  autocomplete="off"
+                  aria-describedby="errRobotPlatform"
+                  required
+                >
+                  <option value="">Select robot platform…</option>
+                  <option value="6-DOF / 7-DOF Manipulator">6-DOF / 7-DOF Manipulator</option>
+                  <option value="12-DOF Quadruped">12-DOF Quadruped</option>
+                  <option value="Differential-Drive AMR">Differential-Drive AMR</option>
+                  <option value="Humanoid / Bipedal">Humanoid / Bipedal</option>
+                  <option value="Autonomous Vehicle / Off-Road">Autonomous Vehicle / Off-Road</option>
+                  <option value="Custom Actuator / Other">Custom Actuator / Other</option>
+                </select>
+                <span class="field-error" id="errRobotPlatform" role="alert"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="simStack">Primary Simulator / Stack</label>
+                <select
+                  id="simStack"
+                  name="simStack"
+                  autocomplete="off"
+                  aria-describedby="errSimStack"
+                  required
+                >
+                  <option value="">Select simulator / stack…</option>
+                  <option value="ROS 2 + Gazebo / Ignition">ROS 2 + Gazebo / Ignition</option>
+                  <option value="NVIDIA Isaac Lab / Isaac Sim">NVIDIA Isaac Lab / Isaac Sim</option>
+                  <option value="MuJoCo / MJX">MuJoCo / MJX</option>
+                  <option value="PyBullet / Drake">PyBullet / Drake</option>
+                  <option value="Custom C++ / Python Control Loop">Custom C++ / Python Control Loop</option>
+                </select>
+                <span class="field-error" id="errSimStack" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="plannedTier">Planned Tier</label>
+              <select id="plannedTier" name="plannedTier" autocomplete="off">
+                <option value="Pro CI & Team Runners ($29/mo — Planned Early Access)">Pro CI &amp; Team Runners ($29/mo — Planned Early Access)</option>
+                <option value="Robotics Lab / Enterprise (Custom — Planned)">Robotics Lab / Enterprise (Custom — Planned)</option>
+                <option value="Research & Browser Workbench ($0 — Live Today)">Research &amp; Browser Workbench ($0 — Live Today)</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="inquiryNotes">Notes</label>
+              <textarea
+                id="inquiryNotes"
+                name="notes"
+                rows="4"
+                autocomplete="off"
+                placeholder="Share target actuator limits, control loop rate, or CI gate requirements…"
+              ></textarea>
+            </div>
+
+            <p class="form-feedback" id="formStatus" aria-live="polite"></p>
+
+            <button type="submit" class="btn btn-primary btn-full" id="submitInquiryBtn">
+              Generate Confirmation &amp; Prepare Dispatch
+            </button>
+          </form>
+
+          <section class="receipt-panel" id="receiptPanel" hidden aria-live="polite" aria-label="Registration confirmation receipt">
+            <div class="receipt-head">
+              <div>
+                <h2>Registration Recorded Locally</h2>
+                <p class="form-hint">Saved in browser <code class="mono" translate="no">localStorage</code> for static GitHub Pages dispatch.</p>
+              </div>
+              <span class="badge badge-pass mono" id="receiptRefBadge" translate="no">SG-EA-0000</span>
+            </div>
+
+            <dl class="receipt-meta" id="receiptSummary"></dl>
+
+            <p class="receipt-disclosure">
+              <strong>Static Hosting Notice:</strong> Because <span translate="no">SimGate</span> runs on static GitHub Pages without a backend server, this receipt is stored locally in your browser. Click <strong>Send via Email</strong> or download the JSON receipt and attach it to your message to <a href="mailto:aijaz@aijaz.me" class="inline-link mono">aijaz@aijaz.me</a>.
+            </p>
+
+            <div class="receipt-actions">
+              <a href="mailto:aijaz@aijaz.me" class="btn btn-primary" id="emailDispatchBtn">Send via Email (aijaz@aijaz.me)</a>
+              <button type="button" class="btn btn-secondary" id="downloadReceiptBtn">Download Registration JSON</button>
+              <button type="button" class="btn btn-ghost" id="resetInquiryBtn">Submit Another Inquiry</button>
+            </div>
+          </section>
+        </div>
+
+        <aside class="contact-stack" aria-label="Direct contact channels">
+          <div class="panel">
+            <h2>Contact &amp; Business Aliases</h2>
+            <p class="section-sub">
+              All product, early-access, commercial, and security communications are handled directly at the active address below.
+            </p>
+            <div class="alias-list">
+              <div class="alias-row">
+                <span class="alias-label">Active Engineering &amp; Business Contact</span>
+                <a href="mailto:aijaz@aijaz.me" class="inline-link mono alias-val">aijaz@aijaz.me</a>
+              </div>
+              <div class="alias-row">
+                <span class="alias-label">Project Author</span>
+                <span class="alias-val">Aijaz Belim</span>
+              </div>
+              <div class="alias-row">
+                <span class="alias-label">Security &amp; Vulnerability Disclosure</span>
+                <a href="mailto:aijaz@aijaz.me?subject=%5BSimGate%20Security%5D%20Responsible%20Disclosure" class="inline-link mono alias-val">aijaz@aijaz.me</a>
+              </div>
+              <div class="alias-row">
+                <span class="alias-label">Public Web Origin</span>
+                <span class="alias-val mono" translate="no">https://aijaz.me</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="index-list">
+            <div class="index-row-3">
+              <span class="index-title">Rollout Schema</span>
+              <p class="index-desc">Share whether you export JSON, CSV, or ROS 2 MCAP logs.</p>
+              <span class="index-meta">JSON · CSV · MCAP</span>
+            </div>
+            <div class="index-row-3">
+              <span class="index-title">Hardware Bounds</span>
+              <p class="index-desc">Include rated joint torque, velocity ceiling, and control Hz.</p>
+              <span class="index-meta" translate="no">G1–G5 Envelope</span>
+            </div>
+            <div class="index-row-3">
+              <span class="index-title">Confidential Telemetry</span>
+              <p class="index-desc">Keep raw logs local; inspect them privately in the browser Workbench.</p>
+              <span class="index-meta"><a href="workbench.html" class="inline-link">Open Workbench</a></span>
+            </div>
+          </div>
+
+          <div class="notice-box">
+            <strong>Safety &amp; Privacy Reminder:</strong> Do not include sensitive credentials or safety-critical secrets in inquiry notes. Passing <span translate="no">SimGate</span> validation checks does not guarantee physical robot safety.
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand" aria-label="SimGate Home">
+            <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="4.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5" />
+              <path d="M6.5 15.8L10.2 9.2L13.5 13.4L17.5 8.2" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="17.5" cy="8.2" r="1.6" fill="#FF5A1F" />
+            </svg>
+            <span class="brand-name" translate="no">SimGate</span>
+          </a>
+          <p>Deterministic pre-flight safety gates for sim-to-real robotics validation.</p>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Platform</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="workbench.html">Workbench</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Engineering</p>
+          <ul class="footer-links">
+            <li><a href="docs.html">Docs &amp; CLI Spec</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Company</p>
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="legal.html">Legal &amp; Safety</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>SimGate — Pre-Flight Sim-to-Real Validation for Robotics</p>
+        <p class="mono"><a href="mailto:aijaz@aijaz.me">aijaz@aijaz.me</a> · aijaz.me</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script>
+    (() => {
+      const STORAGE_KEY = "simgate_early_access_registrations";
+      const form = document.getElementById("earlyAccessForm");
+      const receiptPanel = document.getElementById("receiptPanel");
+      const receiptRefBadge = document.getElementById("receiptRefBadge");
+      const receiptSummary = document.getElementById("receiptSummary");
+      const emailDispatchBtn = document.getElementById("emailDispatchBtn");
+      const downloadReceiptBtn = document.getElementById("downloadReceiptBtn");
+      const resetInquiryBtn = document.getElementById("resetInquiryBtn");
+      const formStatus = document.getElementById("formStatus");
+
+      const fields = {
+        fullName: {
+          el: document.getElementById("fullName"),
+          err: document.getElementById("errFullName"),
+          validate: v => (v.trim().length >= 2 ? "" : "Enter your full name (at least 2 characters).")
+        },
+        workEmail: {
+          el: document.getElementById("workEmail"),
+          err: document.getElementById("errWorkEmail"),
+          validate: v => (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Enter a valid work or founder email address (e.g., name@domain.org).")
+        },
+        robotPlatform: {
+          el: document.getElementById("robotPlatform"),
+          err: document.getElementById("errRobotPlatform"),
+          validate: v => (v ? "" : "Select your primary robot platform.")
+        },
+        simStack: {
+          el: document.getElementById("simStack"),
+          err: document.getElementById("errSimStack"),
+          validate: v => (v ? "" : "Select your primary simulator or control stack.")
+        }
+      };
+
+      const orgEl = document.getElementById("organization");
+      const tierEl = document.getElementById("plannedTier");
+      const notesEl = document.getElementById("inquiryNotes");
+
+      let latestRecord = null;
+      let isDirty = false;
+      let isSubmitted = false;
+
+      // Pre-select tier from query param when linked from pricing.html
+      const params = new URLSearchParams(window.location.search);
+      const tierParam = (params.get("tier") || "").toLowerCase();
+      if (tierEl) {
+        if (tierParam === "enterprise") {
+          tierEl.selectedIndex = 1;
+        } else if (tierParam === "research" || tierParam === "free") {
+          tierEl.selectedIndex = 2;
+        } else if (tierParam === "pro") {
+          tierEl.selectedIndex = 0;
+        }
+      }
+
+      function markFieldState(fieldObj, errorMsg) {
+        if (!fieldObj.el) return;
+        fieldObj.el.setAttribute("aria-invalid", errorMsg ? "true" : "false");
+        if (fieldObj.err) {
+          fieldObj.err.textContent = errorMsg;
+        }
+      }
+
+      Object.values(fields).forEach(f => {
+        if (!f.el) return;
+        const eventName = f.el.tagName === "SELECT" ? "change" : "input";
+        f.el.addEventListener(eventName, () => {
+          isDirty = true;
+          if (f.el.getAttribute("aria-invalid") === "true") {
+            markFieldState(f, f.validate(f.el.value));
+          }
+        });
+      });
+
+      [orgEl, tierEl, notesEl].forEach(el => {
+        if (el) {
+          el.addEventListener("input", () => {
+            isDirty = true;
+          });
+        }
+      });
+
+      window.addEventListener("beforeunload", evt => {
+        if (isDirty && !isSubmitted) {
+          evt.preventDefault();
+          evt.returnValue = "";
+        }
+      });
+
+      function generateReferenceId() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+        return "SG-EA-" + y + m + d + "-" + rand;
+      }
+
+      function saveRecordLocally(record) {
+        try {
+          const existingRaw = localStorage.getItem(STORAGE_KEY);
+          const existing = existingRaw ? JSON.parse(existingRaw) : [];
+          const list = Array.isArray(existing) ? existing : [];
+          list.unshift(record);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 20)));
+          return true;
+        } catch (_err) {
+          return false;
+        }
+      }
+
+      function buildMailtoHref(record) {
+        const subject = "[SimGate Early Access] " + record.referenceId + " — " + (record.organization || record.fullName);
+        const bodyLines = [
+          "Reference ID: " + record.referenceId,
+          "Submitted At: " + record.submittedAt,
+          "Full Name: " + record.fullName,
+          "Email: " + record.email,
+          "Organization / Lab: " + (record.organization || "Not specified"),
+          "Robot Platform: " + record.robotPlatform,
+          "Primary Simulator / Stack: " + record.simStack,
+          "Planned Tier: " + record.plannedTier,
+          "",
+          "Engineering Notes:",
+          record.notes || "None provided."
+        ];
+        return "mailto:aijaz@aijaz.me?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyLines.join("\n"));
+      }
+
+      function renderReceipt(record, savedOk) {
+        if (!receiptPanel || !receiptSummary || !receiptRefBadge) return;
+        receiptRefBadge.textContent = record.referenceId;
+
+        const rows = [
+          ["Reference ID", record.referenceId],
+          ["Recorded", new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(record.submittedAt))],
+          ["Applicant", record.fullName],
+          ["Email", record.email],
+          ["Organization / Lab", record.organization || "Independent / Not specified"],
+          ["Robot Platform", record.robotPlatform],
+          ["Simulator / Stack", record.simStack],
+          ["Planned Tier", record.plannedTier]
+        ];
+
+        receiptSummary.innerHTML = "";
+        rows.forEach(([label, val]) => {
+          const div = document.createElement("div");
+          const dt = document.createElement("dt");
+          dt.textContent = label;
+          const dd = document.createElement("dd");
+          dd.textContent = val;
+          div.appendChild(dt);
+          div.appendChild(dd);
+          receiptSummary.appendChild(div);
+        });
+
+        if (emailDispatchBtn) {
+          emailDispatchBtn.href = buildMailtoHref(record);
+        }
+
+        form.hidden = true;
+        receiptPanel.hidden = false;
+        receiptPanel.focus();
+
+        if (!savedOk && formStatus) {
+          formStatus.textContent = "Browser localStorage is unavailable; use Download Registration JSON or Send via Email to keep your confirmation.";
+          formStatus.className = "form-feedback is-error";
+        }
+      }
+
+      if (form) {
+        form.addEventListener("submit", evt => {
+          evt.preventDefault();
+          let firstInvalid = null;
+
+          Object.values(fields).forEach(f => {
+            const msg = f.validate(f.el.value);
+            markFieldState(f, msg);
+            if (msg && !firstInvalid) {
+              firstInvalid = f.el;
+            }
+          });
+
+          if (firstInvalid) {
+            if (formStatus) {
+              formStatus.textContent = "Please complete the highlighted fields before continuing.";
+              formStatus.className = "form-feedback is-error";
+            }
+            firstInvalid.focus();
+            return;
+          }
+
+          const record = {
+            referenceId: generateReferenceId(),
+            submittedAt: new Date().toISOString(),
+            fullName: fields.fullName.el.value.trim(),
+            email: fields.workEmail.el.value.trim(),
+            organization: orgEl ? orgEl.value.trim() : "",
+            robotPlatform: fields.robotPlatform.el.value,
+            simStack: fields.simStack.el.value,
+            plannedTier: tierEl ? tierEl.value : "",
+            notes: notesEl ? notesEl.value.trim() : "",
+            dispatchChannel: "localStorage + mailto:aijaz@aijaz.me"
+          };
+
+          const savedOk = saveRecordLocally(record);
+          latestRecord = record;
+          isSubmitted = true;
+          isDirty = false;
+          if (formStatus) {
+            formStatus.textContent = "";
+            formStatus.className = "form-feedback is-ok";
+          }
+          renderReceipt(record, savedOk);
+        });
+      }
+
+      if (downloadReceiptBtn) {
+        downloadReceiptBtn.addEventListener("click", () => {
+          if (!latestRecord) return;
+          const blob = new Blob([JSON.stringify(latestRecord, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "simgate-early-access-" + latestRecord.referenceId.toLowerCase() + ".json";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      if (resetInquiryBtn && form && receiptPanel) {
+        resetInquiryBtn.addEventListener("click", () => {
+          form.reset();
+          Object.values(fields).forEach(f => markFieldState(f, ""));
+          if (formStatus) {
+            formStatus.textContent = "";
+            formStatus.className = "form-feedback";
+          }
+          isSubmitted = false;
+          isDirty = false;
+          receiptPanel.hidden = true;
+          form.hidden = false;
+          fields.fullName.el.focus();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

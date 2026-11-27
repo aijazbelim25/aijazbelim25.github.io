@@ -3,271 +3,292 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SimGate — Pre-Flight Sim-to-Real Validation for Robotics</title>
-  <meta name="description" content="SimGate validates sim-to-real robot policies against actuator torque, velocity, control latency, and domain randomization bounds before hardware deployment." />
-  <meta name="theme-color" content="#0B1120" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B1120'/%3E%3Cpath d='M7 10h10l-3 5h11l-9 11 2-7H7l3-9z' fill='none' stroke='%2322C55E' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <title>SimGate — Deterministic Pre-Flight Safety Gates for Robotics</title>
+  <meta name="description" content="SimGate validates sim-to-real robot policies against actuator torque, joint velocity limits, control-loop latency, and domain-randomization bounds before hardware deployment." />
+  <meta name="theme-color" content="#050506" />
+  <link rel="canonical" href="https://aijaz.me/" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aijaz.me/" />
+  <meta property="og:title" content="SimGate — Deterministic Pre-Flight Safety Gates for Robotics" />
+  <meta property="og:description" content="Audit sim-to-real robot rollouts against actuator torque, velocity limits, control-loop latency, and domain-randomization coverage inside your browser or CI pipeline." />
+  <meta property="og:site_name" content="SimGate" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SimGate — Deterministic Pre-Flight Safety Gates for Robotics" />
+  <meta name="twitter:description" content="Pre-flight sim-to-real validation gates (G1–G5) for robotics policies before hardware deployment." />
+
+  <!-- SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050506'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5.5' fill='none' stroke='%23F4F3EE' stroke-opacity='0.24' stroke-width='1.5'/%3E%3Cpath d='M8.5 21L13.2 12L17.4 17.4L22.5 10.5' fill='none' stroke='%23FF5A1F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22.5' cy='10.5' r='2' fill='%23FF5A1F'/%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="grain" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="SimGate Home">
+      <a href="index.html" class="brand" aria-label="SimGate Home">
         <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <rect x="2.5" y="2.5" width="19" height="19" rx="4" stroke="currentColor" stroke-width="1.75" />
-          <path d="M7 15.5L10.5 9L13.5 13L17 8.5" stroke="#22C55E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="17" cy="8.5" r="1.5" fill="#22C55E" />
+          <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="4.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5" />
+          <path d="M6.5 15.8L10.2 9.2L13.5 13.4L17.5 8.2" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="17.5" cy="8.2" r="1.6" fill="#FF5A1F" />
         </svg>
         <span class="brand-name" translate="no">SimGate</span>
       </a>
 
-      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-        </svg>
-      </button>
-
       <nav class="primary-nav" id="primaryNav" aria-label="Primary">
-        <a href="#workbench">Workbench</a>
-        <a href="#gates">Gate Matrix</a>
-        <a href="#cli">CLI &amp; CI</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#contact">Contact</a>
-        <a href="#workbench" class="nav-cta">Launch Validator</a>
+        <a href="workbench.html">Workbench</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="technology.html">Technology</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html" class="nav-mobile-only">About</a>
+        <a href="contact.html" class="nav-mobile-only">Contact</a>
+        <a href="legal.html" class="nav-mobile-only">Legal</a>
       </nav>
+
+      <div class="header-actions">
+        <a href="contact.html" class="nav-cta">Request Access</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main-content">
-    <section id="top" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1>Pre-flight safety gates before policies touch hardware.</h1>
-          <p class="hero-sub">
-            SimGate audits sim-to-real robot rollouts against actuator torque, velocity limits, control-loop latency, and domain-randomization coverage—inside your browser or CI pipeline.
+    <section id="top" class="hero-stage">
+      <video
+        id="heroVideo"
+        class="hero-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-hidden="true"
+      >
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261021_005636_b3cfb8b5-d8a7-4627-b543-4194e24ab5b7.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-copy-block">
+          <h1 class="hero-title">
+            <span class="headline-line"><span class="appear appear--mask" style="--d:0.02s">Pre-flight safety gates</span></span>
+            <span class="headline-line"><span class="appear appear--mask" style="--d:0.08s">before policies touch <em>hardware</em>.</span></span>
+          </h1>
+          <p class="hero-sub appear appear--soft" style="--d:0.15s">
+            SimGate audits sim-to-real robot rollouts against actuator torque, joint velocity limits, control-loop latency, and domain-randomization bounds inside your browser or CI pipeline.
           </p>
-          <div class="hero-actions">
-            <a href="#workbench" class="btn btn-primary">
+          <div class="hero-actions appear appear--soft" style="--d:0.22s">
+            <a href="workbench.html" class="btn btn-primary">
               <span>Open Gate Workbench</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3.5 8h9m0 0L9 4.5M12.5 8L9 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
-            <a href="#cli" class="btn btn-secondary">Inspect CI &amp; YAML Spec</a>
+            <a href="docs.html" class="btn btn-ghost">Inspect CLI &amp; YAML Spec</a>
           </div>
-          <dl class="hero-specs" aria-label="Supported targets">
+        </div>
+
+        <div class="hero-bottom-bar appear appear--soft" style="--d:0.28s">
+          <dl class="hero-strip" aria-label="Supported targets">
             <div>
               <dt>Validation Gates</dt>
               <dd class="mono">G1 – G5 Deterministic</dd>
             </div>
             <div>
-              <dt>Runtimes</dt>
+              <dt>Target Runtimes</dt>
               <dd class="mono">ROS 2 · MuJoCo · Isaac Lab</dd>
             </div>
             <div>
-              <dt>Execution</dt>
-              <dd class="mono">Client-side &amp; CLI</dd>
+              <dt>Execution Mode</dt>
+              <dd class="mono">Client-Side &amp; CLI</dd>
             </div>
           </dl>
+
+          <button type="button" class="hero-playback-btn" id="heroPlaybackBtn" aria-pressed="false">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.4" />
+              <circle cx="6" cy="6" r="1.6" fill="#FF5A1F" />
+            </svg>
+            <span id="heroPlaybackLabel">Pause backdrop</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-grid">
+        <div class="reveal">
+          <h2>Interactive Policy Gate Workbench</h2>
+          <p class="section-sub">
+            Test candidate control policies against physical actuator limits, P99 loop timing budgets, and domain-randomization thresholds before running on physical hardware.
+          </p>
+
+          <div class="index-list" style="margin-top: 2rem;">
+            <div class="index-row">
+              <span class="index-code">G1</span>
+              <span class="index-title">Kinematics</span>
+              <p class="index-desc">Peak joint velocity &amp; position envelope</p>
+              <span class="badge badge-pass">PASS</span>
+            </div>
+            <div class="index-row">
+              <span class="index-code">G2</span>
+              <span class="index-title">Actuator Torque</span>
+              <p class="index-desc">Peak &amp; RMS torque vs. gearbox ceiling</p>
+              <span class="badge badge-pass">PASS</span>
+            </div>
+            <div class="index-row">
+              <span class="index-code">G3</span>
+              <span class="index-title">Loop Latency</span>
+              <p class="index-desc">99th-percentile control step jitter</p>
+              <span class="badge badge-pass">PASS</span>
+            </div>
+            <div class="index-row">
+              <span class="index-code">G4</span>
+              <span class="index-title">Randomization</span>
+              <p class="index-desc">Mass, friction &amp; delay perturbation coverage</p>
+              <span class="badge badge-pass">PASS</span>
+            </div>
+            <div class="index-row">
+              <span class="index-code">G5</span>
+              <span class="index-title">Recovery</span>
+              <p class="index-desc">Bounded tracking error &amp; zero-torque fallback</p>
+              <span class="badge badge-pass">PASS</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.75rem;">
+            <a href="workbench.html" class="text-link">Launch live workbench &amp; upload JSON/CSV telemetry</a>
+          </div>
         </div>
 
-        <div class="hero-monitor" aria-label="Live kinematics and actuator envelope simulation">
-          <div class="monitor-bar">
-            <div class="monitor-title">
-              <span class="status-dot" id="heroStatusDot" aria-hidden="true"></span>
-              <span class="mono" id="heroProfileLabel">6-DOF Manipulator · Live Envelope</span>
-            </div>
-            <button type="button" class="btn-ghost-sm" id="heroMotionBtn" aria-pressed="false">Pause Sim</button>
+        <div class="preview-frame reveal">
+          <div class="preview-frame-bar">
+            <span class="mono">6-DOF Manipulator · Sample Gate Audit</span>
+            <span class="badge badge-pass">5 / 5 PASS</span>
           </div>
-          <canvas id="heroCanvas" width="540" height="320" aria-label="Animated robot kinematics and joint load envelope"></canvas>
-          <div class="monitor-footer">
-            <div>
-              <span class="meta-label">Peak Torque</span>
-              <span class="mono meta-val" id="heroTorqueReadout">31.4 Nm</span>
+          <div class="preview-frame-body">
+            <div class="preview-metrics">
+              <div>
+                <span class="meta-label">Peak Torque</span>
+                <span class="mono meta-val">33.6 Nm / 48.0 Nm</span>
+              </div>
+              <div>
+                <span class="meta-label">P99 Step Latency</span>
+                <span class="mono meta-val">4.9 ms</span>
+              </div>
+              <div>
+                <span class="meta-label">DR Coverage</span>
+                <span class="mono meta-val">88%</span>
+              </div>
             </div>
-            <div>
-              <span class="meta-label">Loop Jitter</span>
-              <span class="mono meta-val" id="heroJitterReadout">1.8 ms</span>
-            </div>
-            <div>
-              <span class="meta-label">Gate Status</span>
-              <span class="mono meta-val text-pass" id="heroGateReadout">5 / 5 PASS</span>
+
+            <pre class="code-block" translate="no"><code class="mono">$ simgate check rollout_arm_v4.json --config simgate.yaml
+
+[G1] Kinematics &amp; Joint Envelope       71% vel limit    PASS
+[G2] Actuator Torque &amp; Thermal         70% (33.6 Nm)    PASS
+[G3] Control Loop Latency (P99)        4.9 ms           PASS
+[G4] Domain Randomization Coverage     88%              PASS
+[G5] Bounded Tracking &amp; Recovery       0.024 rad err    PASS
+
+VERDICT: CLEARED FOR HARDWARE-IN-THE-LOOP (exit 0)</code></pre>
+
+            <div class="callout-actions">
+              <a href="workbench.html" class="btn btn-primary btn-sm">Run Fault Injection in Workbench</a>
+              <a href="docs.html" class="btn btn-secondary btn-sm">View Schema Spec</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="workbench" class="section">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Interactive Policy Gate Workbench</h2>
-            <p class="section-sub">
-              Select a robot hardware profile, adjust safety margins, inject a simulated actuator fault, or load your own JSON/CSV rollout telemetry.
-            </p>
-          </div>
-          <div class="workbench-file-actions">
-            <button type="button" class="btn btn-secondary btn-sm" id="downloadSampleBtn">Download Sample JSON</button>
-            <label class="btn btn-secondary btn-sm file-upload-label" for="rolloutFileInput">
-              Upload JSON / CSV
-              <input id="rolloutFileInput" name="rolloutFile" type="file" accept=".json,.csv,application/json,text/csv" />
-            </label>
-          </div>
+    <section class="section section-alt">
+      <div class="container split-aside reveal">
+        <div>
+          <h2>Built for reproducible robotics verification</h2>
         </div>
-
-        <div id="uploadFeedback" class="feedback-banner" role="status" aria-live="polite" hidden></div>
-
-        <div class="profile-tabs" role="tablist" aria-label="Robot hardware profiles">
-          <button type="button" role="tab" id="tab-arm" class="tab-btn is-active" aria-selected="true" data-profile="arm">
-            6-DOF Manipulator
-          </button>
-          <button type="button" role="tab" id="tab-quadruped" class="tab-btn" aria-selected="false" data-profile="quadruped">
-            Quadruped Locomotion
-          </button>
-          <button type="button" role="tab" id="tab-amr" class="tab-btn" aria-selected="false" data-profile="amr">
-            Differential AMR
-          </button>
-        </div>
-
-        <div class="workbench-shell">
-          <div class="workbench-controls">
-            <div class="control-group">
-              <div class="control-label-row">
-                <label for="torqueCapSlider">Torque Safety Ceiling (% of rated peak)</label>
-                <output class="mono" id="torqueCapVal" for="torqueCapSlider">85%</output>
-              </div>
-              <input id="torqueCapSlider" name="torqueCap" type="range" min="55" max="100" value="85" />
-            </div>
-
-            <div class="control-group">
-              <div class="control-label-row">
-                <label for="latencyCapSlider">Control Loop Latency Budget (ms)</label>
-                <output class="mono" id="latencyCapVal" for="latencyCapSlider">8 ms</output>
-              </div>
-              <input id="latencyCapSlider" name="latencyCap" type="range" min="2" max="25" value="8" />
-            </div>
-
-            <div class="control-group">
-              <div class="control-label-row">
-                <label for="drMinSlider">Min Domain Randomization Coverage</label>
-                <output class="mono" id="drMinVal" for="drMinSlider">75%</output>
-              </div>
-              <input id="drMinSlider" name="drMin" type="range" min="40" max="100" value="75" />
-            </div>
-
-            <div class="control-buttons">
-              <button type="button" class="btn btn-danger btn-sm" id="injectFaultBtn">Inject Actuator Fault</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="resetNominalBtn">Reset Nominal</button>
-            </div>
-
-            <div class="profile-spec-strip" id="profileSpecStrip">
-              <div><span class="meta-label">Rated Peak Torque</span><span class="mono" id="specTorque">48.0 Nm</span></div>
-              <div><span class="meta-label">Joint Vel Limit</span><span class="mono" id="specVel">3.2 rad/s</span></div>
-              <div><span class="meta-label">DR Coverage</span><span class="mono" id="specDr">88%</span></div>
-            </div>
-          </div>
-
-          <div class="workbench-main">
-            <div class="verdict-bar" id="verdictBar" aria-live="polite">
-              <div class="verdict-status">
-                <svg id="verdictIcon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.75" />
-                  <path id="verdictIconPath" d="M6.5 10.2l2.3 2.3 4.7-4.8" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-                <div>
-                  <strong id="verdictTitle">CLEARED FOR HARDWARE-IN-THE-LOOP</strong>
-                  <p id="verdictSummary">All 5 validation gates passed within configured actuator and timing bounds.</p>
-                </div>
-              </div>
-              <span class="verdict-score mono" id="verdictScore">5 / 5 PASS</span>
-            </div>
-
-            <div class="chart-wrap">
-              <div class="chart-legend">
-                <span><i class="swatch swatch-torque" aria-hidden="true"></i> Torque Utilization (%)</span>
-                <span><i class="swatch swatch-vel" aria-hidden="true"></i> Joint Velocity (%)</span>
-                <span><i class="swatch swatch-lat" aria-hidden="true"></i> Control Latency (ms)</span>
-                <span><i class="swatch swatch-limit" aria-hidden="true"></i> Torque Ceiling</span>
-              </div>
-              <canvas id="telemetryCanvas" width="760" height="260" aria-label="Actuator torque, joint velocity, and control latency chart"></canvas>
-            </div>
-
-            <div class="gates-table-wrap">
-              <table class="gates-list" aria-label="Gate validation results">
-                <thead>
-                  <tr>
-                    <th scope="col">Gate</th>
-                    <th scope="col">Check</th>
-                    <th scope="col">Measured</th>
-                    <th scope="col">Threshold</th>
-                    <th scope="col">Verdict</th>
-                  </tr>
-                </thead>
-                <tbody id="gateResultsBody"></tbody>
-              </table>
-            </div>
+        <div class="prose-block">
+          <p>
+            Sim-to-real transfer routinely breaks on unmodeled actuator saturation, embedded loop jitter, and policies that overfit nominal simulator dynamics. SimGate establishes a transparent boundary check between RL training checkpoints and hardware-in-the-loop&nbsp;deployment.
+          </p>
+          <p>
+            Every threshold in the browser workbench maps directly to a deterministic <code class="mono">simgate.yaml</code> manifest. Note that deterministic telemetry validation assists engineering verification workflows and does not replace physical safety interlocks or hardware emergency stops.
+          </p>
+          <div class="callout-actions">
+            <a href="about.html" class="text-link">Read engineering approach</a>
+            <a href="technology.html" class="text-link">Inspect gate methodology</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="gates" class="section section-alt">
+    <section class="section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
-            <h2>Five Deterministic Validation Gates</h2>
+            <h2>Proposed Cloud Architecture</h2>
             <p class="section-sub">
-              Every candidate policy passes the same physical and timing checks before deployment to physical actuators.
+              Planned future infrastructure for automated fleet-scale validation. These cloud components are architectural targets and are not currently deployed.
             </p>
           </div>
+          <a href="technology.html" class="text-link">Full architecture spec</a>
         </div>
 
-        <div class="table-responsive">
+        <div class="table-responsive reveal">
           <table class="spec-table">
             <thead>
               <tr>
-                <th scope="col">Gate ID</th>
-                <th scope="col">Domain</th>
-                <th scope="col">Metric Evaluated</th>
-                <th scope="col">Failure Mode Prevented</th>
+                <th scope="col">Workload</th>
+                <th scope="col">Planned Cloud Component</th>
+                <th scope="col">Role in Pipeline</th>
+                <th scope="col">Status</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="mono">G1</td>
-                <td>Kinematics &amp; Envelope</td>
-                <td>Peak joint velocity &amp; position envelope</td>
-                <td>Soft-stop impacts, self-collision, uncommanded joint overspeed</td>
+                <td>Robotics Simulation</td>
+                <td class="mono">GPU Compute Instances</td>
+                <td>Headless Isaac Lab &amp; MuJoCo rollout sweeps</td>
+                <td><span class="badge badge-muted">Planned</span></td>
               </tr>
               <tr>
-                <td class="mono">G2</td>
-                <td>Actuator Torque &amp; Thermal</td>
-                <td>Peak &amp; RMS torque vs. gear/driver rating</td>
-                <td>Gearbox stripping, motor driver over-current faults, thermal throttling</td>
+                <td>Telemetry Storage</td>
+                <td class="mono">Object Storage (S3 / R2)</td>
+                <td>Immutable rollout JSON, CSV, and ROS 2 bag archives</td>
+                <td><span class="badge badge-muted">Planned</span></td>
               </tr>
               <tr>
-                <td class="mono">G3</td>
-                <td>Timing &amp; Control Latency</td>
-                <td>99th-percentile step latency &amp; jitter</td>
-                <td>Phase lag oscillations, missed control ticks on embedded compute</td>
+                <td>Application Backend</td>
+                <td class="mono">Containerized APIs &amp; Workers</td>
+                <td>Policy manifest validation and signed readiness reports</td>
+                <td><span class="badge badge-muted">Planned</span></td>
               </tr>
               <tr>
-                <td class="mono">G4</td>
-                <td>Domain Randomization</td>
-                <td>Mass, friction, and delay perturbation coverage</td>
-                <td>Policies overfit to nominal simulator physics that fail on real floors/loads</td>
+                <td>Automated Validation Jobs</td>
+                <td class="mono">Managed Batch Compute</td>
+                <td>Pull-request triggered G1–G5 evaluation queues</td>
+                <td><span class="badge badge-muted">Planned</span></td>
               </tr>
               <tr>
-                <td class="mono">G5</td>
-                <td>Bounded Recovery &amp; E-Stop</td>
-                <td>Tracking error recovery &amp; safe zero-torque fallback</td>
-                <td>Unbounded divergence after external push or sensor dropout</td>
+                <td>Monitoring &amp; Telemetry</td>
+                <td class="mono">Log &amp; Metric Aggregation</td>
+                <td>HIL drift tracking and regression alerts</td>
+                <td><span class="badge badge-muted">Planned</span></td>
               </tr>
             </tbody>
           </table>
@@ -275,162 +296,196 @@
       </div>
     </section>
 
-    <section id="cli" class="section">
-      <div class="container cli-grid">
-        <div class="cli-copy">
-          <h2>Run the same gates in CI</h2>
-          <p class="section-sub">
-            Export your active Workbench thresholds directly into a <code class="mono">simgate.yaml</code> policy manifest or GitHub Actions step. Block unsafe checkpoints automatically on every pull request.
-          </p>
-          <ul class="bullet-list">
-            <li>Zero vendor lock-in: reads standard ROS 2 bags, CSVs, and JSON rollouts.</li>
-            <li>Exit code <code class="mono">0</code> on full pass, <code class="mono">2</code> on gate violation for clean CI enforcement.</li>
-            <li>Live-synced with the sliders in the Workbench above.</li>
-          </ul>
-        </div>
-
-        <div class="code-panel">
-          <div class="code-header">
-            <div class="code-tabs" role="tablist" aria-label="Integration snippet format">
-              <button type="button" role="tab" class="code-tab is-active" aria-selected="true" data-code="yaml">simgate.yaml</button>
-              <button type="button" role="tab" class="code-tab" aria-selected="false" data-code="cli">CLI</button>
-              <button type="button" role="tab" class="code-tab" aria-selected="false" data-code="gha">GitHub Actions</button>
-            </div>
-            <button type="button" class="btn btn-secondary btn-xs" id="copyCodeBtn">Copy</button>
-          </div>
-          <pre class="code-block" translate="no"><code id="codeOutput" class="mono"></code></pre>
-          <span id="copyStatus" class="sr-only" aria-live="polite"></span>
-        </div>
-      </div>
-    </section>
-
-    <section id="pricing" class="section section-alt">
+    <section class="section section-alt">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <div>
-            <h2>Plans for solo builders &amp; robotics teams</h2>
+            <h2>Development Status &amp; Roadmap</h2>
             <p class="section-sub">
-              Start free with the browser workbench and local CLI, or connect automated CI gate runners for your lab or hardware fleet.
+              Clear separation between tooling running in your browser today, active local CLI engineering, and planned cloud infrastructure.
             </p>
           </div>
-          <div class="billing-toggle" role="group" aria-label="Billing interval">
-            <button type="button" class="bill-btn is-active" data-billing="monthly" aria-pressed="true">Monthly</button>
-            <button type="button" class="bill-btn" data-billing="annual" aria-pressed="false">Annual (−20%)</button>
-          </div>
+          <a href="roadmap.html" class="text-link">View detailed roadmap</a>
         </div>
 
-        <div class="pricing-grid">
-          <article class="tier">
-            <div class="tier-head">
-              <h3>Research &amp; Solo</h3>
-              <p class="tier-desc">Browser workbench + local validation CLI.</p>
+        <div class="rule-columns reveal">
+          <div class="rule-col is-active-track">
+            <div class="rule-col-head">
+              <h3>Implemented Now</h3>
+              <span class="badge badge-pass">LIVE</span>
             </div>
-            <div class="tier-price">
-              <span class="price-num mono" data-monthly="$0" data-annual="$0">$0</span>
-              <span class="price-unit">/ month</span>
-            </div>
-            <ul class="tier-list">
-              <li>All 5 deterministic G1–G5 gates</li>
-              <li>Up to 3 robot hardware profiles</li>
-              <li>Local CLI &amp; CSV/JSON rollout parser</li>
-              <li>Community email support</li>
+            <ul class="rule-list">
+              <li>
+                <strong>Browser Gate Workbench</strong>
+                <span>Client-side G1–G5 evaluation across 3 hardware profiles with zero server uploads.</span>
+              </li>
+              <li>
+                <strong>JSON &amp; CSV Rollout Parser</strong>
+                <span>Local telemetry parsing, interactive fault injection, and real-time canvas plotting.</span>
+              </li>
+              <li>
+                <strong>YAML &amp; CI Config Generator</strong>
+                <span>Live-synced export for <code class="mono">simgate.yaml</code>, CLI flags, and GitHub Actions.</span>
+              </li>
             </ul>
-            <a href="#workbench" class="btn btn-secondary btn-full">Use Free Workbench</a>
-          </article>
+          </div>
 
-          <article class="tier tier-featured">
-            <div class="tier-head">
-              <h3>Pro</h3>
-              <p class="tier-desc">Automated PR gating &amp; fleet run history.</p>
+          <div class="rule-col">
+            <div class="rule-col-head">
+              <h3>In Development</h3>
+              <span class="badge badge-ember">ACTIVE</span>
             </div>
-            <div class="tier-price">
-              <span class="price-num mono" data-monthly="$29" data-annual="$23">$29</span>
-              <span class="price-unit">/ month</span>
-            </div>
-            <ul class="tier-list">
-              <li>Unlimited GitHub Actions &amp; CI gate checks</li>
-              <li>Signed deployment readiness reports</li>
-              <li>ROS 2 bag telemetry ingestion</li>
-              <li>Priority engineering support</li>
+            <ul class="rule-list">
+              <li>
+                <strong>Standalone Validation CLI</strong>
+                <span>Deterministic exit codes (<code class="mono">0</code> pass, <code class="mono">2</code> violation) for headless CI runners.</span>
+              </li>
+              <li>
+                <strong>Native ROS 2 Bag Ingestion</strong>
+                <span>Direct extraction of joint torque, velocity, and control timing topics from MCAP files.</span>
+              </li>
+              <li>
+                <strong>Signed Readiness Manifests</strong>
+                <span>Cryptographic checksums binding checkpoint hashes to gate audit outputs.</span>
+              </li>
             </ul>
-            <a href="#contact" class="btn btn-primary btn-full" data-plan="Pro">Request Pro Access</a>
-          </article>
+          </div>
 
-          <article class="tier">
-            <div class="tier-head">
-              <h3>Robotics Lab</h3>
-              <p class="tier-desc">Self-hosted runners &amp; HIL testbed sync.</p>
+          <div class="rule-col">
+            <div class="rule-col-head">
+              <h3>Planned Release</h3>
+              <span class="badge badge-muted">PLANNED</span>
             </div>
-            <div class="tier-price">
-              <span class="price-num mono" data-monthly="Custom" data-annual="Custom">Custom</span>
-              <span class="price-unit">annual license</span>
-            </div>
-            <ul class="tier-list">
-              <li>Private VPC or on-premise gate runner</li>
-              <li>Hardware-in-the-loop (HIL) drift alerts</li>
-              <li>Custom safety compliance schemas</li>
-              <li>Dedicated onboarding &amp; SLA</li>
+            <ul class="rule-list">
+              <li>
+                <strong>Managed GPU Batch Sweeps</strong>
+                <span>Cloud-hosted domain-randomization stress runs triggered per pull request.</span>
+              </li>
+              <li>
+                <strong>Fleet HIL Drift Tracking</strong>
+                <span>Compare simulator torque envelopes against physical actuator telemetry over time.</span>
+              </li>
+              <li>
+                <strong>VPC Self-Hosted Runners</strong>
+                <span>Isolated validation workers for proprietary robotics labs and fleet operators.</span>
+              </li>
             </ul>
-            <a href="#contact" class="btn btn-secondary btn-full" data-plan="Robotics Lab">Contact Engineering</a>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="section">
-      <div class="container contact-grid">
-        <div>
-          <h2>Start validating before hardware deployment</h2>
-          <p class="section-sub">
-            Interested in Pro CI runners, ROS 2 / Isaac Lab integration, or a pilot with your robotics hardware? Reach out directly at
-            <a href="mailto:aijaz@aijaz.me" class="inline-link mono">aijaz@aijaz.me</a>.
-          </p>
-          <div class="legal-links">
-            <button type="button" class="link-btn" id="togglePrivacyBtn" aria-expanded="false" aria-controls="privacyPanel">Privacy Policy</button>
-            <span aria-hidden="true">·</span>
-            <button type="button" class="link-btn" id="toggleTermsBtn" aria-expanded="false" aria-controls="termsPanel">Terms of Service</button>
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Industries &amp; Use Cases</h2>
+            <p class="section-sub">
+              Pre-flight envelope checks tailored to actuator dynamics, contact impacts, and control-loop timing budgets across robotic platforms.
+            </p>
           </div>
-          <div id="privacyPanel" class="legal-panel" hidden>
-            <h3>Privacy Policy</h3>
-            <p>All rollout JSON/CSV telemetry uploaded into the SimGate browser workbench is parsed locally in your browser memory and is never transmitted to external servers. Contact inquiries sent via email are used solely to respond to your product request.</p>
-          </div>
-          <div id="termsPanel" class="legal-panel" hidden>
-            <h3>Terms of Service</h3>
-            <p>SimGate validation reports provide deterministic engineering diagnostics to assist robotics verification workflows. Final physical safety interlocks and emergency-stop hardware remain the responsibility of the system operator.</p>
-          </div>
+          <a href="solutions.html" class="text-link">Explore all solutions</a>
         </div>
 
-        <form id="contactForm" class="contact-form" novalidate>
-          <div class="form-field">
-            <label for="contactEmail">Work or Founder Email</label>
-            <input id="contactEmail" name="email" type="email" autocomplete="email" spellcheck="false" placeholder="founder@roboticslab.com…" required />
+        <div class="index-list reveal">
+          <div class="index-row-3">
+            <span class="index-title">Industrial Robotics</span>
+            <p class="index-desc">Guard gearbox torque ceilings and joint velocity ramps on 6-DOF manipulators before cell commissioning.</p>
+            <span class="index-meta">G1 Kinematics · G2 Torque</span>
           </div>
-          <div class="form-field">
-            <label for="contactPlatform">Robot Stack / Simulator</label>
-            <input id="contactPlatform" name="platform" type="text" autocomplete="off" placeholder="e.g., ROS 2 Humble, Isaac Lab, MuJoCo…" required />
+          <div class="index-row-3">
+            <span class="index-title">Autonomous Vehicles</span>
+            <p class="index-desc">Audit P99 control latency jitter and bounded tracking recovery under steering or sensor perturbations.</p>
+            <span class="index-meta">G3 Latency · G5 Recovery</span>
           </div>
-          <div class="form-field">
-            <label for="contactPlan">Plan</label>
-            <select id="contactPlan" name="plan">
-              <option value="Pro">Pro ($29/mo)</option>
-              <option value="Robotics Lab">Robotics Lab (Pilot / Custom)</option>
-              <option value="Research">Research &amp; Solo Feedback</option>
-            </select>
+          <div class="index-row-3">
+            <span class="index-title">University Research Labs</span>
+            <p class="index-desc">Standardize reproducible checkpoint checks across student cohorts using MuJoCo and Isaac Lab.</p>
+            <span class="index-meta">G4 Randomization · Browser</span>
           </div>
-          <button type="submit" class="btn btn-primary btn-full">Prepare Email Inquiry</button>
-          <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
-        </form>
+          <div class="index-row-3">
+            <span class="index-title">Humanoid Robotics</span>
+            <p class="index-desc">Detect contact impulse spikes and zero-torque fallback stability across high-DOF locomotion policies.</p>
+            <span class="index-meta">G2 Thermal · G5 E-Stop</span>
+          </div>
+          <div class="index-row-3">
+            <span class="index-title">Warehouse Automation</span>
+            <p class="index-desc">Verify differential-drive AMR acceleration bounds and payload mass randomization before floor rollouts.</p>
+            <span class="index-meta">G1–G4 Fleet Profiles</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="callout-band reveal">
+          <div class="callout-copy">
+            <h2>Start validating before hardware deployment</h2>
+            <p class="section-sub">
+              Run the free client-side workbench right now, or request early access for CI gate runners and ROS 2 / Isaac Lab pilot integrations.
+            </p>
+          </div>
+          <div class="callout-actions">
+            <a href="contact.html" class="btn btn-primary">Request Early Access</a>
+            <a href="pricing.html" class="btn btn-secondary">View Plans</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>SimGate — Pre-Flight Sim-to-Real Validation for Robotics</p>
-      <p class="mono"><a href="mailto:aijaz@aijaz.me">aijaz@aijaz.me</a> · aijaz.me</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand" aria-label="SimGate Home">
+            <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="4.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5" />
+              <path d="M6.5 15.8L10.2 9.2L13.5 13.4L17.5 8.2" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="17.5" cy="8.2" r="1.6" fill="#FF5A1F" />
+            </svg>
+            <span class="brand-name" translate="no">SimGate</span>
+          </a>
+          <p>Deterministic pre-flight safety gates for sim-to-real robotics validation.</p>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Platform</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="workbench.html">Workbench</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Engineering</p>
+          <ul class="footer-links">
+            <li><a href="docs.html">Docs &amp; CLI Spec</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Company</p>
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="legal.html">Legal &amp; Safety</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>SimGate — Pre-Flight Sim-to-Real Validation for Robotics</p>
+        <p class="mono"><a href="mailto:aijaz@aijaz.me">aijaz@aijaz.me</a> · aijaz.me</p>
+      </div>
     </div>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="shared.js"></script>
 </body>
 </html>

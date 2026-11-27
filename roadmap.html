@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Development Roadmap — SimGate</title>
+  <meta name="description" content="Transparent SimGate engineering roadmap separating live client-side browser features from active local CLI / ROS 2 development and planned AWS cloud infrastructure." />
+  <meta name="theme-color" content="#050506" />
+  <link rel="canonical" href="https://aijaz.me/roadmap.html" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aijaz.me/roadmap.html" />
+  <meta property="og:title" content="Development Roadmap — SimGate" />
+  <meta property="og:description" content="Three-track engineering status: Implemented Now in browser, In Development for local CLI &amp; ROS 2, and Planned Release cloud infrastructure." />
+  <meta property="og:site_name" content="SimGate" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Development Roadmap — SimGate" />
+  <meta name="twitter:description" content="Live browser capabilities, active CLI engineering, and planned cloud validation infrastructure." />
+
+  <!-- SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050506'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5.5' fill='none' stroke='%23F4F3EE' stroke-opacity='0.24' stroke-width='1.5'/%3E%3Cpath d='M8.5 21L13.2 12L17.4 17.4L22.5 10.5' fill='none' stroke='%23FF5A1F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22.5' cy='10.5' r='2' fill='%23FF5A1F'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="SimGate Home">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="4.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5" />
+          <path d="M6.5 15.8L10.2 9.2L13.5 13.4L17.5 8.2" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="17.5" cy="8.2" r="1.6" fill="#FF5A1F" />
+        </svg>
+        <span class="brand-name" translate="no">SimGate</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <a href="workbench.html">Workbench</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="technology.html">Technology</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html" class="nav-mobile-only">About</a>
+        <a href="contact.html" class="nav-mobile-only">Contact</a>
+        <a href="legal.html" class="nav-mobile-only">Legal</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="contact.html" class="nav-cta">Request Access</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <h1>SimGate development roadmap</h1>
+        <p class="hero-sub">
+          Transparent engineering status distinguishing shipped browser capabilities from active local CLI work and planned cloud infrastructure.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Three-Track Release Status</h2>
+            <p class="section-sub">
+              What runs in your browser today versus capabilities actively being engineered and future cloud architecture targets.
+            </p>
+          </div>
+          <a href="workbench.html" class="text-link">Use live Workbench</a>
+        </div>
+
+        <div class="rule-columns reveal">
+          <div class="rule-col is-active-track">
+            <div class="rule-col-head">
+              <h3>Implemented Now</h3>
+              <span class="badge badge-pass">Live</span>
+            </div>
+            <p class="section-sub" style="margin: 0 0 1.25rem; font-size: 0.9rem;">
+              Available today in the browser without installation, account sign-up, or server transmission.
+            </p>
+            <ul class="rule-list">
+              <li>
+                <strong>Interactive Policy Gate Workbench</strong>
+                <span>Client-side JSON and CSV rollout ingestion, interactive G1–G5 threshold sliders, live Canvas telemetry plotting, and deterministic verdict reporting.</span>
+              </li>
+              <li>
+                <strong>Deterministic G1–G5 Safety Gate Matrix</strong>
+                <span>Formalized checks for velocity limits, actuator torque ceilings, P99 control-loop latency, domain randomization coverage, and bounded tracking error.</span>
+              </li>
+              <li>
+                <strong>Multi-Platform Hardware Telemetry Profiles</strong>
+                <span>Built-in baseline rollouts and actuator fault-injection scenarios for 6-DOF Manipulator, 12-DOF Quadruped Locomotion, and Differential-Drive AMR.</span>
+              </li>
+              <li>
+                <strong>YAML, CLI &amp; GitHub Actions Config Generator</strong>
+                <span>Live-synced <code class="mono">simgate.yaml</code> policy manifests and workflow snippet export matching active Workbench bounds.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rule-col">
+            <div class="rule-col-head">
+              <h3>In Development</h3>
+              <span class="badge badge-ember">Active</span>
+            </div>
+            <p class="section-sub" style="margin: 0 0 1.25rem; font-size: 0.9rem;">
+              Currently under engineering development for local developer workflows and simulator integrations.
+            </p>
+            <ul class="rule-list">
+              <li>
+                <strong>Standalone simgate-cli Python Package</strong>
+                <span>Headless local evaluator returning exit code <code class="mono">0</code> on pass and exit code <code class="mono">2</code> on gate violation for automated CI enforcement.</span>
+              </li>
+              <li>
+                <strong>ROS 2 MCAP &amp; .db3 Bag Ingestion</strong>
+                <span>Direct extraction of joint states, torque commands, and loop timing diagnostics from ROS 2 bag archives.</span>
+              </li>
+              <li>
+                <strong>MuJoCo &amp; Isaac Lab Telemetry Exporters</strong>
+                <span>Lightweight simulator hooks to emit standardized rollout JSON and domain-randomization sweep coverage metadata.</span>
+              </li>
+              <li>
+                <strong>Signed Validation Report Artifacts</strong>
+                <span>Deterministic SHA-256 JSON manifests linking policy checkpoint digests to G1–G5 pass/fail evidence.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rule-col">
+            <div class="rule-col-head">
+              <h3>Planned Release</h3>
+              <span class="badge badge-muted">Planned</span>
+            </div>
+            <p class="section-sub" style="margin: 0 0 1.25rem; font-size: 0.9rem;">
+              Future cloud and enterprise capabilities — not yet implemented or deployed.
+            </p>
+            <ul class="rule-list">
+              <li>
+                <strong>Hosted GPU Simulation &amp; AWS Batch Runners</strong>
+                <span>Automated cloud GPU policy sweeps and pull-request gate execution (EC2 G-series / AWS Batch).</span>
+              </li>
+              <li>
+                <strong>Object Storage Telemetry Archive &amp; Regression Diffs</strong>
+                <span>S3 / R2 retention of rollout artifacts with checkpoint-over-checkpoint envelope comparisons.</span>
+              </li>
+              <li>
+                <strong>Team Workspaces &amp; Managed Policy Registry</strong>
+                <span>ECS / RDS / DynamoDB backed threshold governance and multi-robot fleet history.</span>
+              </li>
+              <li>
+                <strong>Hardware-in-the-Loop (HIL) Drift Alerting</strong>
+                <span>Automated comparison of physical testbed logs against simulated G1–G5 operating envelopes.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Deliverable &amp; Execution Matrix</h2>
+            <p class="section-sub">
+              Exact runtime boundary for every capability listed on the roadmap.
+            </p>
+          </div>
+          <a href="technology.html" class="text-link">Proposed cloud blueprint</a>
+        </div>
+
+        <div class="table-responsive reveal">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                <th scope="col">Execution Environment</th>
+                <th scope="col">Primary Input / Output</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Browser Gate Workbench</strong></td>
+                <td class="mono">Client-Side Browser Memory</td>
+                <td>JSON / CSV rollouts &rarr; Live Canvas plot &amp; G1–G5 verdict</td>
+                <td><span class="badge badge-pass">Live</span></td>
+              </tr>
+              <tr>
+                <td><strong>Manifest &amp; CI Snippet Sync</strong></td>
+                <td class="mono">Client-Side Browser Memory</td>
+                <td>Slider thresholds &rarr; <code class="mono">simgate.yaml</code> &amp; workflow YAML</td>
+                <td><span class="badge badge-pass">Live</span></td>
+              </tr>
+              <tr>
+                <td><strong>Standalone <code class="mono">simgate-cli</code></strong></td>
+                <td class="mono">Local Python / CI Runner</td>
+                <td>Rollout files + YAML &rarr; Exit codes <code class="mono">0</code> / <code class="mono">2</code> &amp; SHA-256 manifest</td>
+                <td><span class="badge badge-ember">Active</span></td>
+              </tr>
+              <tr>
+                <td><strong>ROS 2 &amp; Simulator Adapters</strong></td>
+                <td class="mono">Local Simulation Harness</td>
+                <td>MCAP / <code class="mono">.db3</code> bags, MuJoCo &amp; Isaac Lab &rarr; Rollout JSON</td>
+                <td><span class="badge badge-ember">Active</span></td>
+              </tr>
+              <tr>
+                <td><strong>Hosted GPU &amp; Batch Validation</strong></td>
+                <td class="mono">Planned AWS (EC2 GPU / Batch / S3)</td>
+                <td>Pull requests &rarr; Automated sweeps &amp; cloud report archive</td>
+                <td><span class="badge badge-muted">Planned</span></td>
+              </tr>
+              <tr>
+                <td><strong>HIL Drift Alerting &amp; Workspaces</strong></td>
+                <td class="mono">Planned AWS (ECS / RDS / CloudWatch)</td>
+                <td>Physical testbed logs &rarr; Simulated envelope drift alerts</td>
+                <td><span class="badge badge-muted">Planned</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-aside reveal">
+        <div>
+          <h2>Engineering honesty &amp; scope boundaries</h2>
+        </div>
+        <div class="prose-block">
+          <p>
+            Today, SimGate runs 100% in your browser. Uploaded JSON or CSV rollouts are parsed locally in JavaScript memory and are never sent to a backend server.
+          </p>
+          <p>
+            Features marked <strong>Active</strong> (<code class="mono">simgate-cli</code>, ROS 2 MCAP ingestion, simulator hooks, and signed manifests) are in development for local CI workflows. Features marked <strong>Planned</strong> represent future AWS infrastructure and are not currently deployed.
+          </p>
+          <div class="notice-box">
+            <strong>Safety Disclaimer:</strong> SimGate evaluates deterministic engineering bounds on simulation and logged rollout telemetry. Passing SimGate validation gates does NOT guarantee physical robot safety. Hardware emergency-stop circuits, certified safety PLCs, mechanical end-stops, thermal protection, and qualified physical test supervision remain mandatory.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="callout-band reveal">
+          <div class="callout-copy">
+            <h2>Follow active engineering or join early-access pilots</h2>
+            <p class="section-sub">
+              Start using the live Workbench right away, or get in touch to collaborate on ROS 2 MCAP and Isaac Lab exporter testing.
+            </p>
+          </div>
+          <div class="callout-actions">
+            <a href="workbench.html" class="btn btn-primary">Open Live Workbench</a>
+            <a href="contact.html" class="btn btn-secondary">Request Pilot Access</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand" aria-label="SimGate Home">
+            <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="4.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5" />
+              <path d="M6.5 15.8L10.2 9.2L13.5 13.4L17.5 8.2" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="17.5" cy="8.2" r="1.6" fill="#FF5A1F" />
+            </svg>
+            <span class="brand-name" translate="no">SimGate</span>
+          </a>
+          <p>Deterministic pre-flight safety gates for sim-to-real robotics validation.</p>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Platform</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="workbench.html">Workbench</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Engineering</p>
+          <ul class="footer-links">
+            <li><a href="docs.html">Docs &amp; CLI Spec</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Company</p>
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="legal.html">Legal &amp; Safety</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>SimGate — Pre-Flight Sim-to-Real Validation for Robotics</p>
+        <p class="mono"><a href="mailto:aijaz@aijaz.me">aijaz@aijaz.me</a> · aijaz.me</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shared.js"></script>
+</body>
+</html>

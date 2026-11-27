@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solutions &amp; Industries — SimGate</title>
+  <meta name="description" content="Explore how SimGate deterministic safety gates (G1–G5) validate sim-to-real robotics policies across industrial manipulators, autonomous vehicles, university labs, humanoids, and warehouse AMRs." />
+  <meta name="theme-color" content="#050506" />
+  <link rel="canonical" href="https://aijaz.me/solutions.html" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aijaz.me/solutions.html" />
+  <meta property="og:title" content="Solutions &amp; Industries — SimGate" />
+  <meta property="og:description" content="Sector-specific pre-flight G1–G5 gate validation for industrial robotics, autonomous vehicles, university research labs, humanoid robots, and warehouse automation." />
+  <meta property="og:site_name" content="SimGate" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Solutions &amp; Industries — SimGate" />
+  <meta name="twitter:description" content="Deterministic G1–G5 sim-to-real telemetry gates across five robotics domains." />
+
+  <!-- SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050506'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5.5' fill='none' stroke='%23F4F3EE' stroke-opacity='0.24' stroke-width='1.5'/%3E%3Cpath d='M8.5 21L13.2 12L17.4 17.4L22.5 10.5' fill='none' stroke='%23FF5A1F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22.5' cy='10.5' r='2' fill='%23FF5A1F'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="SimGate Home">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="4.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5" />
+          <path d="M6.5 15.8L10.2 9.2L13.5 13.4L17.5 8.2" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="17.5" cy="8.2" r="1.6" fill="#FF5A1F" />
+        </svg>
+        <span class="brand-name" translate="no">SimGate</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <a href="workbench.html">Workbench</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="technology.html">Technology</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html" class="nav-mobile-only">About</a>
+        <a href="contact.html" class="nav-mobile-only">Contact</a>
+        <a href="legal.html" class="nav-mobile-only">Legal</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="contact.html" class="nav-cta">Request Access</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <h1>Pre-flight safety gates across robotic platforms</h1>
+        <p class="hero-sub">
+          Different robotic actuators and control loops fail in distinct ways when moving from simulation to hardware. SimGate maps sector-specific physical hazards to deterministic G1–G5 bounds.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Industries &amp; Use Cases</h2>
+            <p class="section-sub">
+              Pre-flight envelope validation grounded in actuator ratings, P99 loop timing budgets, and domain-randomization coverage across five robotics domains.
+            </p>
+          </div>
+          <a href="workbench.html" class="text-link">Test rollouts in Workbench</a>
+        </div>
+
+        <div class="index-list reveal">
+          <article class="index-row-3">
+            <div>
+              <h3 class="index-title">Industrial Robotics</h3>
+              <p class="index-desc" style="margin-top: 0.35rem;">6-DOF &amp; 7-DOF Articulated Manipulators</p>
+            </div>
+            <div class="prose-block" style="gap: 0.55rem;">
+              <p><strong>Challenge:</strong> Payload step-loads, gravity-compensation lag, and soft-stop overshoot during pick-and-place or assembly commissioning.</p>
+              <p><strong>SimGate Gate Mitigation:</strong> Enforces G1 velocity and G2 actuator torque ceilings across contact impulses before a new motion policy runs on workcell hardware.</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+              <span class="badge badge-ember">G1 Kinematics · G2 Torque</span>
+              <a href="workbench.html" class="inline-link mono" style="font-size: 0.82rem;">Inspect 6-DOF Arm profile</a>
+            </div>
+          </article>
+
+          <article class="index-row-3">
+            <div>
+              <h3 class="index-title">Autonomous Vehicles</h3>
+              <p class="index-desc" style="margin-top: 0.35rem;">On-Road &amp; Off-Road Autonomy Stacks</p>
+            </div>
+            <div class="prose-block" style="gap: 0.55rem;">
+              <p><strong>Challenge:</strong> Tail latency spikes in perception/planning pipelines and unvalidated boundary recovery under degraded sensing.</p>
+              <p><strong>SimGate Gate Mitigation:</strong> Audits P99 control-loop latency (G3) and bounded tracking error recovery (G5) across simulated fault injection prior to closed-track tests.</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+              <span class="badge badge-ember">G3 Latency · G5 Recovery</span>
+              <a href="technology.html" class="inline-link mono" style="font-size: 0.82rem;">Review G3 &amp; G5 bounds</a>
+            </div>
+          </article>
+
+          <article class="index-row-3">
+            <div>
+              <h3 class="index-title">University Research Labs</h3>
+              <p class="index-desc" style="margin-top: 0.35rem;">Shared RL &amp; Imitation-Learning Testbeds</p>
+            </div>
+            <div class="prose-block" style="gap: 0.55rem;">
+              <p><strong>Challenge:</strong> Policies overfit to nominal simulator physics that trigger over-current faults or hardware downtime on shared lab robots.</p>
+              <p><strong>SimGate Gate Mitigation:</strong> Provides a zero-cost browser workbench and standardized G4 domain-randomization floor so students verify rollouts before booking hardware time.</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+              <span class="badge badge-pass">G4 Randomization · G2 Torque</span>
+              <a href="workbench.html" class="inline-link mono" style="font-size: 0.82rem;">Launch browser audit</a>
+            </div>
+          </article>
+
+          <article class="index-row-3">
+            <div>
+              <h3 class="index-title">Humanoid Robotics</h3>
+              <p class="index-desc" style="margin-top: 0.35rem;">High-DOF Bipedal &amp; Whole-Body Controllers</p>
+            </div>
+            <div class="prose-block" style="gap: 0.55rem;">
+              <p><strong>Challenge:</strong> Heel-strike contact impulses, knee/ankle torque saturation, and rapid divergence under external push disturbances.</p>
+              <p><strong>SimGate Gate Mitigation:</strong> Quantifies contact torque transients and post-disturbance tracking recovery margins before untethering from overhead gantries.</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+              <span class="badge badge-ember">G2 Thermal · G5 E-Stop</span>
+              <a href="workbench.html" class="inline-link mono" style="font-size: 0.82rem;">Test legged fault profile</a>
+            </div>
+          </article>
+
+          <article class="index-row-3">
+            <div>
+              <h3 class="index-title">Warehouse Automation</h3>
+              <p class="index-desc" style="margin-top: 0.35rem;">Differential-Drive AMRs &amp; Pallet Movers</p>
+            </div>
+            <div class="prose-block" style="gap: 0.55rem;">
+              <p><strong>Challenge:</strong> Heavy-payload inertia over dock thresholds, caster drag faults, and localization loop jitter during dynamic obstacle avoidance.</p>
+              <p><strong>SimGate Gate Mitigation:</strong> Screens loaded traction torque steps, braking envelopes, and Nav2/controller timing jitter against fleet actuator ratings.</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+              <span class="badge badge-ember">G1–G4 Fleet Profiles</span>
+              <a href="workbench.html" class="inline-link mono" style="font-size: 0.82rem;">Inspect AMR baseline</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Gate Emphasis by Robotics Domain</h2>
+            <p class="section-sub">
+              Every sector evaluates all five deterministic gates, with primary enforcement tuned to the physical failure modes of each hardware class.
+            </p>
+          </div>
+          <a href="technology.html" class="text-link">Full G1–G5 specifications</a>
+        </div>
+
+        <div class="table-responsive reveal">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Sector</th>
+                <th scope="col">G1 Kinematics</th>
+                <th scope="col">G2 Torque</th>
+                <th scope="col">G3 P99 Latency</th>
+                <th scope="col">G4 DR Coverage</th>
+                <th scope="col">G5 Recovery</th>
+                <th scope="col">Workbench Baseline</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Industrial Robotics</strong></td>
+                <td><span class="badge badge-ember">Primary</span></td>
+                <td><span class="badge badge-ember">Primary</span></td>
+                <td class="mono">Enforced</td>
+                <td class="mono">Enforced</td>
+                <td class="mono">Enforced</td>
+                <td><a href="workbench.html" class="inline-link mono">6-DOF Arm</a></td>
+              </tr>
+              <tr>
+                <td><strong>Autonomous Vehicles</strong></td>
+                <td class="mono">Enforced</td>
+                <td class="mono">Enforced</td>
+                <td><span class="badge badge-ember">Primary</span></td>
+                <td class="mono">Enforced</td>
+                <td><span class="badge badge-ember">Primary</span></td>
+                <td><a href="workbench.html" class="inline-link mono">Custom JSON/CSV</a></td>
+              </tr>
+              <tr>
+                <td><strong>University Research Labs</strong></td>
+                <td class="mono">Enforced</td>
+                <td><span class="badge badge-ember">Primary</span></td>
+                <td class="mono">Enforced</td>
+                <td><span class="badge badge-ember">Primary</span></td>
+                <td class="mono">Enforced</td>
+                <td><a href="workbench.html" class="inline-link mono">All 3 Profiles</a></td>
+              </tr>
+              <tr>
+                <td><strong>Humanoid Robotics</strong></td>
+                <td class="mono">Enforced</td>
+                <td><span class="badge badge-ember">Primary</span></td>
+                <td class="mono">Enforced</td>
+                <td class="mono">Enforced</td>
+                <td><span class="badge badge-ember">Primary</span></td>
+                <td><a href="workbench.html" class="inline-link mono">12-DOF Quadruped</a></td>
+              </tr>
+              <tr>
+                <td><strong>Warehouse Automation</strong></td>
+                <td><span class="badge badge-ember">Primary</span></td>
+                <td><span class="badge badge-ember">Primary</span></td>
+                <td><span class="badge badge-ember">Primary</span></td>
+                <td class="mono">Enforced</td>
+                <td class="mono">Enforced</td>
+                <td><a href="workbench.html" class="inline-link mono">Diff-Drive AMR</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-aside reveal">
+        <div>
+          <h2>Commissioning workflow &amp; safety scope</h2>
+        </div>
+        <div class="prose-block">
+          <p>
+            Teams export simulation rollout logs as JSON or CSV from MuJoCo, Isaac Lab, or ROS 2 test harnesses and run them through the client-side <a href="workbench.html" class="inline-link">Gate Workbench</a> against actuator ratings before allocating physical hardware time.
+          </p>
+          <p>
+            Once thresholds are calibrated for your actuators and control frequency, export a deterministic <code class="mono">simgate.yaml</code> manifest from the Workbench for repeatable threshold documentation across engineering cohorts.
+          </p>
+          <div class="notice-box">
+            <strong>Mandatory Hardware Safety Notice:</strong> Passing SimGate validation gates does NOT guarantee physical robot safety. SimGate evaluates deterministic bounds on simulation and logged rollout telemetry; hardware emergency-stop circuits, certified safety PLCs, mechanical end-stops, thermal protection, and qualified physical test supervision remain mandatory.
+          </div>
+          <div class="callout-actions">
+            <a href="workbench.html" class="btn btn-primary">Open Gate Workbench</a>
+            <a href="contact.html" class="btn btn-secondary">Discuss Lab Integration</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="callout-band reveal">
+          <div class="callout-copy">
+            <h2>Audit a rollout against your hardware limits</h2>
+            <p class="section-sub">
+              Load one of the built-in hardware profiles or drop your own JSON/CSV rollout directly into the browser Workbench—telemetry stays 100% local in memory.
+            </p>
+          </div>
+          <div class="callout-actions">
+            <a href="workbench.html" class="btn btn-primary">Launch Workbench</a>
+            <a href="contact.html" class="btn btn-secondary">Contact Engineering</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand" aria-label="SimGate Home">
+            <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="4.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5" />
+              <path d="M6.5 15.8L10.2 9.2L13.5 13.4L17.5 8.2" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="17.5" cy="8.2" r="1.6" fill="#FF5A1F" />
+            </svg>
+            <span class="brand-name" translate="no">SimGate</span>
+          </a>
+          <p>Deterministic pre-flight safety gates for sim-to-real robotics validation.</p>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Platform</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="workbench.html">Workbench</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Engineering</p>
+          <ul class="footer-links">
+            <li><a href="docs.html">Docs &amp; CLI Spec</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Company</p>
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="legal.html">Legal &amp; Safety</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>SimGate — Pre-Flight Sim-to-Real Validation for Robotics</p>
+        <p class="mono"><a href="mailto:aijaz@aijaz.me">aijaz@aijaz.me</a> · aijaz.me</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shared.js"></script>
+</body>
+</html>

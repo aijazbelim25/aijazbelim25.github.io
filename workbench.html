@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Policy Gate Workbench — SimGate</title>
+  <meta name="description" content="Interactive client-side G1–G5 policy gate workbench for auditing robot rollout torque, velocity, P99 loop latency, and domain-randomization bounds." />
+  <meta name="theme-color" content="#050506" />
+  <link rel="canonical" href="https://aijaz.me/workbench.html" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aijaz.me/workbench.html" />
+  <meta property="og:title" content="Policy Gate Workbench — SimGate" />
+  <meta property="og:description" content="Test sim-to-real control policies against G1–G5 actuator, latency, and randomization gates locally in your browser." />
+  <meta property="og:site_name" content="SimGate" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Policy Gate Workbench — SimGate" />
+  <meta name="twitter:description" content="Interactive client-side telemetry oscilloscope and G1–G5 safety gate evaluator for robotics rollouts." />
+
+  <!-- SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050506'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5.5' fill='none' stroke='%23F4F3EE' stroke-opacity='0.24' stroke-width='1.5'/%3E%3Cpath d='M8.5 21L13.2 12L17.4 17.4L22.5 10.5' fill='none' stroke='%23FF5A1F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22.5' cy='10.5' r='2' fill='%23FF5A1F'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .workbench-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .workbench-toolbar .profile-tabs {
+      margin-bottom: 0;
+    }
+
+    .hardware-meta {
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .hardware-meta-name {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--fg);
+    }
+
+    .hardware-meta-actuator {
+      font-size: 0.8rem;
+      color: var(--accent);
+      line-height: 1.45;
+    }
+
+    .hardware-meta-scenario {
+      margin: 0.25rem 0 0;
+      font-size: 0.82rem;
+      color: var(--fg-muted);
+      line-height: 1.5;
+    }
+
+    .fault-status-note {
+      padding: 0.72rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      background: rgba(239, 68, 68, 0.08);
+      font-size: 0.81rem;
+      color: #FECACA;
+      line-height: 1.45;
+    }
+
+    .fault-status-note strong {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: #FEE2E2;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .chart-header .chart-legend {
+      margin-bottom: 0;
+    }
+
+    .chart-meta-pill {
+      font-size: 0.78rem;
+      color: var(--fg-soft);
+    }
+
+    .local-note {
+      margin-top: 1rem;
+      font-size: 0.84rem;
+      color: var(--fg-muted);
+    }
+
+    .file-upload-label input[type="file"]:focus-visible + span,
+    .file-upload-label:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="SimGate Home">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="4.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5" />
+          <path d="M6.5 15.8L10.2 9.2L13.5 13.4L17.5 8.2" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="17.5" cy="8.2" r="1.6" fill="#FF5A1F" />
+        </svg>
+        <span class="brand-name" translate="no">SimGate</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <a href="workbench.html" class="is-active" aria-current="page">Workbench</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="technology.html">Technology</a>
+        <a href="docs.html">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html" class="nav-mobile-only">About</a>
+        <a href="contact.html" class="nav-mobile-only">Contact</a>
+        <a href="legal.html" class="nav-mobile-only">Legal</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="contact.html" class="nav-cta">Request Access</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <h1>Interactive Policy Gate Workbench</h1>
+        <p class="hero-sub">
+          Inspect G1–G5 actuator torque, joint velocity, P99 control latency, and domain-randomization gates locally in your browser. Telemetry files stay on your machine.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="workbench-toolbar">
+          <div class="profile-tabs" role="tablist" aria-label="Robot Hardware Profiles">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-profile="arm">6-DOF Manipulator</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-profile="quadruped">12-DOF Quadruped</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-profile="amr">Differential-Drive AMR</button>
+          </div>
+
+          <div class="workbench-file-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="downloadSampleBtn">Download Sample JSON</button>
+            <label class="btn btn-secondary btn-sm file-upload-label" for="rolloutFileInput">
+              <span>Upload JSON / CSV</span>
+              <input type="file" id="rolloutFileInput" accept=".json,.csv,application/json,text/csv" aria-label="Upload JSON or CSV telemetry rollout file" />
+            </label>
+          </div>
+        </div>
+
+        <div id="uploadFeedback" class="feedback-banner" role="status" aria-live="polite" hidden></div>
+
+        <div class="workbench-shell">
+          <aside class="workbench-controls" aria-label="Gate Threshold Controls">
+            <div class="hardware-meta">
+              <span class="hardware-meta-name" id="profileTitle">6-DOF Manipulator</span>
+              <span class="mono hardware-meta-actuator" id="actuatorModelLabel">Harmonic-Drive Quasi-Direct BLDC (6x Joint Servo)</span>
+              <p class="hardware-meta-scenario" id="scenarioDescription">Pick-and-place trajectory with 2.4 kg end-effector payload pickup at t=1.10s, gravity-compensation step, and target pose settling.</p>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="torqueCapSlider">Torque Safety Ceiling (G2)</label>
+                <output id="torqueCapVal" for="torqueCapSlider" class="mono">85%</output>
+              </div>
+              <input type="range" id="torqueCapSlider" min="55" max="100" step="1" value="85" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="latencyCapSlider">P99 Latency Budget (G3)</label>
+                <output id="latencyCapVal" for="latencyCapSlider" class="mono">8 ms</output>
+              </div>
+              <input type="range" id="latencyCapSlider" min="2" max="25" step="1" value="8" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="drMinSlider">Min DR Coverage (G4)</label>
+                <output id="drMinVal" for="drMinSlider" class="mono">75%</output>
+              </div>
+              <input type="range" id="drMinSlider" min="40" max="100" step="1" value="75" />
+            </div>
+
+            <div class="control-buttons">
+              <button type="button" class="btn btn-danger btn-sm" id="injectFaultBtn">Inject Actuator Fault</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="resetNominalBtn">Reset Nominal</button>
+            </div>
+
+            <div id="faultDetails" class="fault-status-note" hidden>
+              <strong id="faultLabel">Fault Active</strong>
+              <span id="faultDescription"></span>
+            </div>
+
+            <div class="profile-spec-strip" aria-label="Hardware Profile Specs">
+              <div>
+                <span class="meta-label">Rated Torque</span>
+                <span class="mono meta-val" id="specTorque">48.0 Nm</span>
+              </div>
+              <div>
+                <span class="meta-label">Vel Limit</span>
+                <span class="mono meta-val" id="specVel">3.2 rad/s</span>
+              </div>
+              <div>
+                <span class="meta-label">DR Coverage</span>
+                <span class="mono meta-val" id="specDr">88%</span>
+              </div>
+            </div>
+          </aside>
+
+          <div class="workbench-main">
+            <div class="verdict-bar" id="verdictBar" role="status" aria-live="polite">
+              <div class="verdict-status">
+                <svg width="22" height="22" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="8.25" stroke="currentColor" stroke-width="1.6" />
+                  <path id="verdictIconPath" d="M6.5 10.2l2.3 2.3 4.7-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <div>
+                  <strong id="verdictTitle">CLEARED FOR HARDWARE-IN-THE-LOOP</strong>
+                  <p id="verdictSummary">All 5 validation gates passed within configured actuator and timing bounds.</p>
+                </div>
+              </div>
+              <span class="verdict-score mono" id="verdictScore">5 / 5 PASS</span>
+            </div>
+
+            <div class="chart-wrap">
+              <div class="chart-header">
+                <div class="chart-legend" aria-label="Oscilloscope Trace Legend">
+                  <span><i class="swatch" style="background: #22C55E;"></i>Torque %</span>
+                  <span><i class="swatch" style="background: #38BDF8;"></i>Velocity %</span>
+                  <span><i class="swatch" style="background: #F59E0B;"></i>Latency (0–25 ms)</span>
+                  <span><i class="swatch" style="border-top: 2px dashed #FF5A1F; height: 0; border-radius: 0;"></i>Torque Ceiling</span>
+                </div>
+                <span class="mono chart-meta-pill" id="chartActuatorMeta">500 Hz · 72 samples</span>
+              </div>
+              <canvas id="telemetryCanvas" width="840" height="310" aria-label="Telemetry oscilloscope showing torque percentage, joint velocity percentage, control latency, and torque ceiling"></canvas>
+            </div>
+
+            <div class="gates-table-wrap">
+              <table class="gates-list" aria-label="G1 through G5 Gate Evaluation Results">
+                <thead>
+                  <tr>
+                    <th scope="col">Gate</th>
+                    <th scope="col">Check</th>
+                    <th scope="col">Measured</th>
+                    <th scope="col">Threshold</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="gateResultsBody">
+                  <tr>
+                    <td class="mono">G1</td>
+                    <td>Kinematics &amp; Joint Envelope</td>
+                    <td class="mono">77% vel limit</td>
+                    <td class="mono">&lt;= 90% vel limit</td>
+                    <td><span class="badge badge-pass">PASS</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <p class="local-note">
+          <strong>Client-Side Execution:</strong> All JSON/CSV parsing, oscilloscope plotting, and G1–G5 checks execute locally in browser memory via <code class="mono">FileReader</code>. Standalone CLI and hosted Cloud CI runners are currently <strong>In Development / Planned</strong> on the <a href="roadmap.html" class="inline-link">SimGate Roadmap</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container cli-grid">
+        <div>
+          <h2>Live-Synced Policy Manifest &amp; CI Preview</h2>
+          <p class="section-sub">
+            Every slider adjustment in the Workbench immediately updates the exported <code class="mono">simgate.yaml</code> threshold manifest. Preview how the manifest pairs with the upcoming CLI and GitHub Actions workflow.
+          </p>
+          <ul class="bullet-list">
+            <li><strong class="text-pass">Available Now:</strong> Deterministic <code class="mono">simgate.yaml</code> export matching your exact Workbench bounds.</li>
+            <li><strong class="text-ember">In Development:</strong> Standalone local CLI runner (<code class="mono">simgate check</code>) returning exit code <code class="mono">0</code> on pass or <code class="mono">2</code> on gate failure.</li>
+            <li><strong>Planned:</strong> Automated GitHub Actions and managed GPU batch sweeps for pull-request policy gating.</li>
+          </ul>
+          <div class="callout-actions" style="margin-top: 1.5rem;">
+            <a href="docs.html" class="btn btn-secondary btn-sm">Read Schema &amp; Formulas</a>
+            <a href="roadmap.html" class="text-link">Check Release Status</a>
+          </div>
+        </div>
+
+        <div class="code-panel">
+          <div class="code-header">
+            <div class="code-tabs" role="tablist" aria-label="Configuration Output Format">
+              <button type="button" class="code-tab is-active" role="tab" aria-selected="true" data-code="yaml">simgate.yaml</button>
+              <button type="button" class="code-tab" role="tab" aria-selected="false" data-code="cli">CLI (In Dev)</button>
+              <button type="button" class="code-tab" role="tab" aria-selected="false" data-code="gha">GitHub Actions (Planned)</button>
+            </div>
+            <button type="button" class="btn-ghost-sm" id="copyCodeBtn">Copy</button>
+          </div>
+          <pre class="code-block" translate="no"><code id="codeOutput" class="mono"></code></pre>
+          <div id="copyStatus" class="sr-only" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand" aria-label="SimGate Home">
+            <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="4.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5" />
+              <path d="M6.5 15.8L10.2 9.2L13.5 13.4L17.5 8.2" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="17.5" cy="8.2" r="1.6" fill="#FF5A1F" />
+            </svg>
+            <span class="brand-name" translate="no">SimGate</span>
+          </a>
+          <p>Deterministic pre-flight safety gates for sim-to-real robotics validation.</p>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Platform</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="workbench.html">Workbench</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Engineering</p>
+          <ul class="footer-links">
+            <li><a href="docs.html">Docs &amp; CLI Spec</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Company</p>
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="legal.html">Legal &amp; Safety</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>SimGate — Pre-Flight Sim-to-Real Validation for Robotics</p>
+        <p class="mono"><a href="mailto:aijaz@aijaz.me">aijaz@aijaz.me</a> · aijaz.me</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/rollouts.js"></script>
+  <script src="app.js"></script>
+  <script src="shared.js"></script>
+</body>
+</html>

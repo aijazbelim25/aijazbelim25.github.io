@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation &amp; Telemetry Spec — SimGate</title>
+  <meta name="description" content="SimGate developer documentation: quick-start guide, JSON and CSV telemetry schemas, G1–G5 validation formulas, simgate.yaml manifest, and ROS 2 bridge examples." />
+  <meta name="theme-color" content="#050506" />
+  <link rel="canonical" href="https://aijaz.me/docs.html" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aijaz.me/docs.html" />
+  <meta property="og:title" content="Documentation &amp; Telemetry Spec — SimGate" />
+  <meta property="og:description" content="Exact JSON/CSV telemetry schemas, G1–G5 gate equations, and simgate.yaml integration examples for robotics verification." />
+  <meta property="og:site_name" content="SimGate" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Documentation &amp; Telemetry Spec — SimGate" />
+  <meta name="twitter:description" content="Developer reference for SimGate browser workbench telemetry formats, G1–G5 validation methodology, and workflow previews." />
+
+  <!-- SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050506'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='5.5' fill='none' stroke='%23F4F3EE' stroke-opacity='0.24' stroke-width='1.5'/%3E%3Cpath d='M8.5 21L13.2 12L17.4 17.4L22.5 10.5' fill='none' stroke='%23FF5A1F' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22.5' cy='10.5' r='2' fill='%23FF5A1F'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .docs-jump-bar {
+      background: var(--bg-alt);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 0;
+    }
+
+    .docs-jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .docs-jump-nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg-soft);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: border-color 160ms var(--ease-ui), color 160ms var(--ease-ui), background-color 160ms var(--ease-ui);
+    }
+
+    .docs-jump-nav a:hover {
+      color: var(--fg);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .docs-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .step-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .panel p {
+      margin: 0;
+      color: var(--fg-muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      max-width: 68ch;
+    }
+
+    .notice-box {
+      max-width: 72ch;
+    }
+
+    .panel p + p,
+    .panel p + .code-panel {
+      margin-top: 0.85rem;
+    }
+
+    .docs-grid-2 > * {
+      min-width: 0;
+    }
+
+    .code-panel {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    @media (max-width: 900px) {
+      .docs-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="menu-backdrop" id="menuBackdrop" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="SimGate Home">
+        <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="4.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5" />
+          <path d="M6.5 15.8L10.2 9.2L13.5 13.4L17.5 8.2" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="17.5" cy="8.2" r="1.6" fill="#FF5A1F" />
+        </svg>
+        <span class="brand-name" translate="no">SimGate</span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <a href="workbench.html">Workbench</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="technology.html">Technology</a>
+        <a href="docs.html" class="is-active" aria-current="page">Docs</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="about.html" class="nav-mobile-only">About</a>
+        <a href="contact.html" class="nav-mobile-only">Contact</a>
+        <a href="legal.html" class="nav-mobile-only">Legal</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="contact.html" class="nav-cta">Request Access</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <h1>Developer Documentation &amp; Telemetry Spec</h1>
+        <p class="hero-sub">
+          Everything needed to export simulation rollouts into the Browser Workbench today, inspect the exact G1–G5 gate equations, and prepare <code class="mono">simgate.yaml</code> manifests for upcoming local CLI workflows.
+        </p>
+      </div>
+    </section>
+
+    <div class="docs-jump-bar">
+      <div class="container">
+        <nav class="docs-jump-nav" aria-label="Documentation Sections">
+          <a href="#quick-start">Quick-Start Guide</a>
+          <a href="#telemetry-formats">Telemetry Formats</a>
+          <a href="#methodology">G1–G5 Methodology</a>
+          <a href="#integrations">Integration Examples</a>
+        </nav>
+      </div>
+    </div>
+
+    <section id="quick-start" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Quick-Start Guide</h2>
+            <p class="section-sub">
+              Start immediately with zero installation in the Browser Workbench. Local CLI runners and hosted CI pipelines are documented here as previews matching our Roadmap.
+            </p>
+          </div>
+          <a href="workbench.html" class="btn btn-primary btn-sm">Open Browser Workbench</a>
+        </div>
+
+        <div class="rule-columns">
+          <div class="rule-col is-active-track">
+            <div class="rule-col-head">
+              <h3>1. Browser Workbench</h3>
+              <span class="badge badge-pass">Available Now</span>
+            </div>
+            <ul class="rule-list">
+              <li>
+                <strong>Select Hardware Baseline</strong>
+                <span>Choose 6-DOF Manipulator, 12-DOF Quadruped, or Differential-Drive AMR in <a href="workbench.html" class="inline-link">workbench.html</a>.</span>
+              </li>
+              <li>
+                <strong>Upload Local JSON or CSV</strong>
+                <span>Click <em>Upload JSON / CSV</em> to parse rollout logs locally in browser memory via <code class="mono">FileReader</code>. Zero telemetry leaves your machine.</span>
+              </li>
+              <li>
+                <strong>Tune Gates &amp; Inject Faults</strong>
+                <span>Adjust Torque Ceiling, Latency Budget, and Min DR Coverage sliders, then export your synced <code class="mono">simgate.yaml</code>.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rule-col">
+            <div class="rule-col-head">
+              <h3>2. Standalone CLI Preview</h3>
+              <span class="badge badge-ember">In Development</span>
+            </div>
+            <ul class="rule-list">
+              <li>
+                <strong>Headless Policy Auditing</strong>
+                <span><code class="mono">simgate-cli</code> is currently under development and is not yet published on PyPI.</span>
+              </li>
+              <li>
+                <strong>Deterministic Exit Codes</strong>
+                <span>Designed to return <code class="mono">0</code> when all G1–G5 gates pass, <code class="mono">2</code> on any gate violation, and <code class="mono">1</code> on schema errors.</span>
+              </li>
+              <li>
+                <strong>Direct ROS 2 Bag Support</strong>
+                <span>Planned ingestion of <code class="mono">.mcap</code> and <code class="mono">.db3</code> bag archives without manual CSV conversion.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rule-col">
+            <div class="rule-col-head">
+              <h3>3. Cloud CI &amp; Fleet Runners</h3>
+              <span class="badge badge-muted">Planned</span>
+            </div>
+            <ul class="rule-list">
+              <li>
+                <strong>Automated PR Gating</strong>
+                <span>Future GitHub Actions and batch GPU simulation queues triggered on policy checkpoint pull requests.</span>
+              </li>
+              <li>
+                <strong>Immutable Artifact Storage</strong>
+                <span>Planned S3 / R2 rollout archiving and SHA-256 signed readiness reports.</span>
+              </li>
+              <li>
+                <strong>Request Pilot Input</strong>
+                <span>Teams can share target simulators and CI requirements via <a href="contact.html" class="inline-link">Early Access</a>.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="telemetry-formats" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Supported Telemetry Formats</h2>
+            <p class="section-sub">
+              The Browser Workbench accepts JSON arrays (or <code class="mono">{ "samples": [...] }</code>) and RFC-style CSV files up to 5&nbsp;MB with at least 3 time-series samples.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Field Name</th>
+                <th scope="col">CSV / JSON Aliases</th>
+                <th scope="col">Type &amp; Unit</th>
+                <th scope="col">Requirement &amp; Bounds</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">t</td>
+                <td class="mono">t</td>
+                <td>Number (seconds)</td>
+                <td>Optional. Must be <code class="mono">&gt;= 0</code> if present; defaults to <code class="mono">index * 0.05</code>.</td>
+              </tr>
+              <tr>
+                <td class="mono">torquePct</td>
+                <td class="mono">torquePct, torque_pct, torque</td>
+                <td>Number (% rated)</td>
+                <td>Required. Peak actuator torque percentage, bounded <code class="mono">0</code> to <code class="mono">200</code>.</td>
+              </tr>
+              <tr>
+                <td class="mono">velPct</td>
+                <td class="mono">velPct, vel_pct, vel</td>
+                <td>Number (% limit)</td>
+                <td>Required. Peak joint or wheel velocity percentage, bounded <code class="mono">0</code> to <code class="mono">200</code>.</td>
+              </tr>
+              <tr>
+                <td class="mono">latencyMs</td>
+                <td class="mono">latencyMs, latency_ms, latency</td>
+                <td>Number (ms)</td>
+                <td>Required. Per-step control loop latency in milliseconds, must be <code class="mono">&gt;= 0</code>.</td>
+              </tr>
+              <tr>
+                <td class="mono">trackingErr</td>
+                <td class="mono">trackingErr, tracking_err, err</td>
+                <td>Number (rad)</td>
+                <td>Optional. Reference tracking error in radians (<code class="mono">&gt;= 0</code>); defaults to <code class="mono">0.020</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="docs-grid-2">
+          <div class="code-panel">
+            <div class="code-header">
+              <div class="code-tabs">
+                <span class="code-tab is-active">JSON Array Schema (rollout.json)</span>
+              </div>
+              <button type="button" class="btn-ghost-sm docs-copy-btn" data-copy-target="jsonSchemaCode">Copy</button>
+            </div>
+            <pre class="code-block" translate="no"><code id="jsonSchemaCode" class="mono">[
+  {
+    "t": 0.00,
+    "torquePct": 24,
+    "velPct": 1,
+    "latencyMs": 3.2,
+    "trackingErr": 0.008
+  },
+  {
+    "t": 0.05,
+    "torquePct": 57,
+    "velPct": 26,
+    "latencyMs": 3.5,
+    "trackingErr": 0.016
+  },
+  {
+    "t": 0.10,
+    "torquePct": 76,
+    "velPct": 69,
+    "latencyMs": 4.9,
+    "trackingErr": 0.024
+  }
+]</code></pre>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-header">
+              <div class="code-tabs">
+                <span class="code-tab is-active">CSV Schema (rollout.csv)</span>
+              </div>
+              <button type="button" class="btn-ghost-sm docs-copy-btn" data-copy-target="csvSchemaCode">Copy</button>
+            </div>
+            <pre class="code-block" translate="no"><code id="csvSchemaCode" class="mono">t,torquePct,velPct,latencyMs,trackingErr
+0.00,24,1,3.2,0.008
+0.05,57,26,3.5,0.016
+0.10,76,69,4.9,0.024
+0.15,61,74,3.8,0.021
+0.20,45,68,3.6,0.017</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodology" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>G1–G5 Validation Methodology</h2>
+            <p class="section-sub">
+              Every gate evaluates deterministic expressions directly over the loaded telemetry series <code class="mono">S = [s₀, …, sₙ₋₁]</code> and active profile parameters.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Gate</th>
+                <th scope="col">Domain</th>
+                <th scope="col">Deterministic Formula</th>
+                <th scope="col">Default Pass Condition</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">G1</td>
+                <td>Kinematics &amp; Joint Envelope</td>
+                <td class="mono">V_peak = max(s.velPct for s in S)</td>
+                <td class="mono">V_peak &lt;= 90%</td>
+              </tr>
+              <tr>
+                <td class="mono">G2</td>
+                <td>Actuator Torque &amp; Thermal Margin</td>
+                <td class="mono">T_peak = max(s.torquePct), T_nm = (T_peak / 100) * ratedTorqueNm</td>
+                <td class="mono">T_peak &lt;= torqueCapPct (default 85%, range 55–100%)</td>
+              </tr>
+              <tr>
+                <td class="mono">G3</td>
+                <td>Control Loop Latency (P99)</td>
+                <td class="mono">L_p99 = sorted(latencyMs)[ceil(0.99 * N) - 1]</td>
+                <td class="mono">L_p99 &lt;= latencyCapMs (default 8 ms, range 2–25 ms)</td>
+              </tr>
+              <tr>
+                <td class="mono">G4</td>
+                <td>Domain Randomization Coverage</td>
+                <td class="mono">DR_eff = max(0, profile.drCoveragePct - faultPenalty)</td>
+                <td class="mono">DR_eff &gt;= drMinPct (default 75%, range 40–100%)</td>
+              </tr>
+              <tr>
+                <td class="mono">G5</td>
+                <td>Bounded Tracking &amp; E-Stop Recovery</td>
+                <td class="mono">E_peak = max(s.trackingErr for s in S)</td>
+                <td class="mono">E_peak &lt;= 0.050 rad</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="notice-box" style="margin-top: 1.75rem;">
+          <strong>Engineering Safety Disclaimer:</strong> SimGate provides deterministic diagnostic bounds on simulated or logged rollout traces. Passing G1–G5 gates does <strong>not</strong> guarantee physical robot safety. Certified hardware emergency stops, safety PLCs, mechanical end-stops, and supervised commissioning remain mandatory.
+        </div>
+      </div>
+    </section>
+
+    <section id="integrations" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Integration Examples</h2>
+            <p class="section-sub">
+              Reference configuration manifests and a lightweight ROS&nbsp;2 exporter pattern for generating compatible Workbench JSON rollouts.
+            </p>
+          </div>
+        </div>
+
+        <div class="docs-grid-2">
+          <div class="panel">
+            <div class="step-row-head">
+              <h3>simgate.yaml Policy Manifest</h3>
+              <span class="badge badge-pass">Workbench Export</span>
+            </div>
+            <p>Generated live in the Workbench. Stores hardware limits and gate thresholds alongside your checkpoint repository.</p>
+            <div class="code-panel" style="margin-top: 1rem;">
+              <div class="code-header">
+                <div class="code-tabs"><span class="code-tab is-active">simgate.yaml</span></div>
+                <button type="button" class="btn-ghost-sm docs-copy-btn" data-copy-target="yamlExampleCode">Copy</button>
+              </div>
+              <pre class="code-block" translate="no"><code id="yamlExampleCode" class="mono">version: 1
+profile: arm
+actuator_model: "Harmonic-Drive Quasi-Direct BLDC (6x Joint Servo)"
+rated_torque_nm: 48
+control_freq_hz: 500
+gates:
+  g1_max_velocity_pct: 90
+  g2_max_torque_pct: 85
+  g3_p99_latency_ms: 8
+  g4_min_dr_coverage_pct: 75
+  g5_max_recovery_error_rad: 0.050</code></pre>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="step-row-head">
+              <h3>CLI &amp; GitHub Actions Preview</h3>
+              <span class="badge badge-ember">In Dev / Planned</span>
+            </div>
+            <p>Intended local CLI and CI workflow spec. Both runners are in development / planned and not yet live on PyPI.</p>
+            <div class="code-panel" style="margin-top: 1rem;">
+              <div class="code-header">
+                <div class="code-tabs"><span class="code-tab is-active">.github/workflows/simgate.yml</span></div>
+                <button type="button" class="btn-ghost-sm docs-copy-btn" data-copy-target="ghaExampleCode">Copy</button>
+              </div>
+              <pre class="code-block" translate="no"><code id="ghaExampleCode" class="mono">name: Sim-to-Real Policy Gate
+on: [pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Evaluate Rollouts (Planned Runner)
+        run: |
+          simgate check ./rollouts/arm_latest.json \
+            --config ./simgate.yaml \
+            --strict</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top: 1.5rem;">
+          <div class="step-row-head">
+            <h3>ROS 2 Topic Bridge Exporter (Python <code class="mono">rclpy</code> Pattern)</h3>
+            <span class="badge badge-muted">Client-Side Export Helper</span>
+          </div>
+          <p>
+            Sample <code class="mono">rclpy</code> listener that records <code class="mono">/joint_states</code> effort and velocity percentages alongside loop step latency into the exact JSON format accepted by the Browser Workbench.
+          </p>
+          <div class="code-panel" style="margin-top: 1rem;">
+            <div class="code-header">
+              <div class="code-tabs"><span class="code-tab is-active">ros2_export_rollout.py</span></div>
+              <button type="button" class="btn-ghost-sm docs-copy-btn" data-copy-target="rosExampleCode">Copy</button>
+            </div>
+            <pre class="code-block" translate="no"><code id="rosExampleCode" class="mono">import json, time
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import JointState
+
+RATED_TORQUE_NM = 48.0
+VEL_LIMIT_RAD_S = 3.2
+
+class SimGateRolloutRecorder(Node):
+    def __init__(self):
+        super().__init__("simgate_rollout_recorder")
+        self.samples = []
+        self.t0 = time.monotonic()
+        self.last_msg_t = self.t0
+        self.sub = self.create_subscription(JointState, "/joint_states", self.on_state, 50)
+
+    def on_state(self, msg: JointState):
+        now = time.monotonic()
+        latency_ms = round((now - self.last_msg_t) * 1000.0, 2)
+        self.last_msg_t = now
+        peak_torque = max((abs(e) for e in msg.effort), default=0.0)
+        peak_vel = max((abs(v) for v in msg.velocity), default=0.0)
+        self.samples.append({
+            "t": round(now - self.t0, 3),
+            "torquePct": round((peak_torque / RATED_TORQUE_NM) * 100.0, 1),
+            "velPct": round((peak_vel / VEL_LIMIT_RAD_S) * 100.0, 1),
+            "latencyMs": latency_ms,
+            "trackingErr": 0.018
+        })
+
+    def save(self, path="rollout_ros2.json"):
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(self.samples, f, indent=2)</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-compact">
+      <div class="container">
+        <div class="callout-band">
+          <div class="callout-copy">
+            <h2>Test a rollout right now</h2>
+            <p class="section-sub">
+              Download a reference JSON trace or upload your own CSV/JSON simulation log directly in the Browser Workbench.
+            </p>
+          </div>
+          <div class="callout-actions">
+            <a href="workbench.html" class="btn btn-primary">Open Gate Workbench</a>
+            <a href="contact.html" class="btn btn-secondary">Request Early Access</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand" aria-label="SimGate Home">
+            <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="2.25" y="2.25" width="19.5" height="19.5" rx="4.5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1.5" />
+              <path d="M6.5 15.8L10.2 9.2L13.5 13.4L17.5 8.2" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="17.5" cy="8.2" r="1.6" fill="#FF5A1F" />
+            </svg>
+            <span class="brand-name" translate="no">SimGate</span>
+          </a>
+          <p>Deterministic pre-flight safety gates for sim-to-real robotics validation.</p>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Platform</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="workbench.html">Workbench</a></li>
+            <li><a href="solutions.html">Solutions</a></li>
+            <li><a href="technology.html">Technology</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Engineering</p>
+          <ul class="footer-links">
+            <li><a href="docs.html">Docs &amp; CLI Spec</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-col-title">Company</p>
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="legal.html">Legal &amp; Safety</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>SimGate — Pre-Flight Sim-to-Real Validation for Robotics</p>
+        <p class="mono"><a href="mailto:aijaz@aijaz.me">aijaz@aijaz.me</a> · aijaz.me</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script>
+    (() => {
+      document.querySelectorAll(".docs-copy-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const targetId = btn.getAttribute("data-copy-target");
+          const codeEl = targetId ? document.getElementById(targetId) : null;
+          if (!codeEl) return;
+          try {
+            await navigator.clipboard.writeText(codeEl.textContent || "");
+            btn.textContent = "Copied";
+            window.setTimeout(() => { btn.textContent = "Copy"; }, 1600);
+          } catch {
+            btn.textContent = "Select text";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
